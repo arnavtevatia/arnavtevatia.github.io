@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="640" height="360" fill="#14171c"/>
+  <!-- board -->
+  <rect x="70" y="60" width="500" height="240" rx="18" fill="#1f5c3a" stroke="#2c7a4e" stroke-width="4"/>
+  <!-- LCD -->
+  <rect x="200" y="100" width="240" height="90" rx="8" fill="#c9d6b8" stroke="#8fa07d" stroke-width="3"/>
+  <text x="320" y="168" font-size="62" font-weight="800" text-anchor="middle" fill="#1c1f24" font-family="'Courier New', monospace" letter-spacing="6">1111</text>
+  <!-- LEDs -->
+  <circle cx="150" cy="140" r="22" fill="#e53935"/>
+  <circle cx="150" cy="140" r="38" fill="#e53935" opacity=".25"/>
+  <circle cx="490" cy="140" r="22" fill="#3a4a3f"/>
+  <!-- buttons -->
+  <circle cx="150" cy="240" r="24" fill="#d8d8d8" stroke="#9a9a9a" stroke-width="3"/>
+  <circle cx="490" cy="240" r="24" fill="#d8d8d8" stroke="#9a9a9a" stroke-width="3"/>
+  <text x="150" y="285" font-size="16" font-weight="700" text-anchor="middle" fill="#e9f2ec">SW1</text>
+  <text x="490" y="285" font-size="16" font-weight="700" text-anchor="middle" fill="#e9f2ec">SW3</text>
+  <!-- play badge -->
+  <circle cx="320" cy="245" r="30" fill="#b31b1b"/>
+  <path d="M310,230 L336,245 L310,260 z" fill="#fff"/>
+</svg>

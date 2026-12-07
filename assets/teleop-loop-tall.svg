@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 760" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Force feedback teleoperation loop</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1c1f24"/>
+    </marker>
+  </defs>
+  <rect width="420" height="760" fill="#ffffff"/>
+
+  <rect x="70" y="20" width="330" height="110" rx="16" fill="#f3efe6" stroke="#e3e0d8" stroke-width="2"/>
+  <text x="92" y="62" font-size="22" font-weight="700" fill="#1c1f24">You, the operator</text>
+  <text x="92" y="96" font-size="18" fill="#555c66">move a hand controller</text>
+
+  <line x1="235" y1="136" x2="235" y2="194" stroke="#1c1f24" stroke-width="3" marker-end="url(#ah)"/>
+  <text x="254" y="172" font-size="17" fill="#1c1f24">move command</text>
+
+  <rect x="70" y="200" width="330" height="110" rx="16" fill="#ffffff" stroke="#b31b1b" stroke-width="3"/>
+  <text x="92" y="242" font-size="22" font-weight="700" fill="#1c1f24">Robot arm and gripper</text>
+  <text x="92" y="272" font-size="18" fill="#555c66">my control code runs in</text>
+  <text x="92" y="295" font-size="18" fill="#555c66">its real-time system</text>
+
+  <line x1="235" y1="316" x2="235" y2="374" stroke="#1c1f24" stroke-width="3" marker-end="url(#ah)"/>
+  <text x="254" y="352" font-size="17" fill="#1c1f24">existing signals</text>
+
+  <rect x="70" y="380" width="330" height="110" rx="16" fill="#fff3f3" stroke="#b31b1b" stroke-width="3"/>
+  <text x="92" y="422" font-size="22" font-weight="700" fill="#b31b1b">Force estimate</text>
+  <text x="92" y="452" font-size="18" fill="#555c66">from signals the robot already</text>
+  <text x="92" y="475" font-size="18" fill="#555c66">has, with no added sensor</text>
+
+  <line x1="235" y1="496" x2="235" y2="554" stroke="#1c1f24" stroke-width="3" marker-end="url(#ah)"/>
+  <text x="254" y="532" font-size="17" fill="#1c1f24">estimated force</text>
+
+  <rect x="70" y="560" width="330" height="110" rx="16" fill="#f3efe6" stroke="#e3e0d8" stroke-width="2"/>
+  <text x="92" y="602" font-size="22" font-weight="700" fill="#1c1f24">Feedback to your hand</text>
+  <text x="92" y="632" font-size="18" fill="#555c66">the controller pushes back</text>
+  <text x="92" y="655" font-size="18" fill="#555c66">so you can feel the grip</text>
+
+  <!-- return path -->
+  <path d="M70,615 L30,615 L30,75 L62,75" fill="none" stroke="#1c1f24" stroke-width="3" marker-end="url(#ah)"/>
+
+  <rect x="70" y="702" width="22" height="22" rx="5" fill="#fff3f3" stroke="#b31b1b" stroke-width="3"/>
+  <text x="102" y="719" font-size="17" font-weight="600" fill="#b31b1b">= where my work went</text>
+</svg>

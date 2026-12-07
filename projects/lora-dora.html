@@ -27,7 +27,7 @@
 <p class="crumb"><a href="index.html">Projects</a> / LoRA and DoRA</p>
 <p class="eyebrow">CS 4782 Deep Learning, Cornell · PyTorch</p>
 <h1>Fine-tuning GPT-2 with LoRA and DoRA, from scratch</h1>
-<p class="lede">Adapting a language model to new text usually means retraining all of its 124 million settings. LoRA freezes the model and trains a tiny add-on instead. I implemented LoRA and its newer extension DoRA myself, with no fine-tuning library, and compared six setups.</p>
+<p class="lede">Adapting a language model usually means retraining all 124 million of its settings. LoRA trains a tiny add-on instead. I built LoRA and its extension DoRA from scratch and compared six setups.</p>
 
 <div class="stats">
   <div class="stat-box"><div class="num">843×</div><div class="lbl">Fewer trainable parameters with LoRA r=4 (147K vs. 124M)</div></div>
@@ -36,8 +36,8 @@
 </div>
 
 <div class="plain">
-  <strong>What the numbers mean</strong>
-  Perplexity measures how surprised a model is by new text. Lower means it predicts better. Training only a small add-on, 843 times smaller than the full model, gave a better result than retraining everything. That means cheaper training and a much smaller file to store for each new task.
+  <strong>Why it matters</strong>
+  Perplexity measures how surprised a model is by new text, so lower is better. A tiny add-on beat retraining the whole model, so each new task is cheaper to train and store.
 </div>
 
 <figure>
@@ -61,7 +61,7 @@
 </div>
 
 <h2>The surprise</h2>
-<p>I expected LoRA to roughly match full fine-tuning, not beat it. The training curves explain why: full fine-tuning starts overfitting WikiText-2's small training set after the first epoch, while LoRA's small add-on can't memorize as much, so it generalizes better.</p>
+<p>I expected LoRA to match full fine-tuning, not beat it. The curves show why: full fine-tuning starts memorizing the small training set after one epoch, while the small add-on can't, so it generalizes better.</p>
 <figure>
   <img src="../assets/lora-curves.png" alt="Line chart of validation perplexity over three epochs. Full fine-tuning gets worse, rising from about 27.8 to 32.1, while all four LoRA and DoRA setups keep improving, ending between 25.2 and 25.7.">
   <figcaption>Validation perplexity by epoch. Full fine-tuning gets worse after epoch 1 while the adapters keep improving.</figcaption>

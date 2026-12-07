@@ -63,8 +63,8 @@ HOME = """
   <div>
     <p class="eyebrow">Robotics and physical AI engineer · Division I squash captain</p>
     <h1>I make models run fast and work on real machines.</h1>
-    <p class="lede">I'm a Cornell computer science senior focused on machine learning systems. I've written GPU code from scratch, trained language models with a fraction of the usual parameters, and worked on teleoperation software for real robots. I'm looking for a full-time engineering role on a small robotics team, starting as early as January 2027.</p>
-    <p class="lede">On the squash court and in the lab I run the same loop: try something, measure what happened, adjust. <a href="about.html">See how that carries over</a>.</p>
+    <p class="lede">I'm a Cornell CS senior focused on machine learning systems. I write GPU code, train models efficiently, and have built teleoperation software for real robots. I'm looking for a full-time role on a small robotics team.</p>
+    <p class="lede">Squash and engineering run on the same loop: try, measure, adjust. <a href="about.html">See how</a>.</p>
     <a class="btn" href="projects/index.html">See my projects</a>
     <a class="btn ghost" href="about.html">How I work</a>
   </div>
@@ -82,19 +82,22 @@ HOME = """
 <h2>Featured work</h2>
 <div class="grid">
   <a class="card" href="projects/teleoperation.html">
+    <img class="thumb" src="assets/thumb-teleop.png" alt="">
     <span><span class="tag">Real robots</span><span class="tag">Internship</span></span>
     <h3>Force feedback for robot teleoperation</h3>
     <p class="muted">Letting a human operator feel what a robot touches, without adding a force sensor.</p>
     <span class="more">Read the project →</span>
   </a>
   <a class="card" href="projects/cuda-kernels.html">
+    <img class="thumb" src="assets/thumb-cuda.png" alt="">
     <span><span class="tag">Speed</span><span class="tag">GPU code</span></span>
     <div class="stat">2.5 s → 0.05 s</div>
     <h3>GPU kernels for transformer inference</h3>
-    <p class="muted">The same math, rewritten four times until it ran about 50 times faster.</p>
+    <p class="muted">The same math, rewritten four times until it ran 50 to 130 times faster.</p>
     <span class="more">See the results →</span>
   </a>
   <a class="card" href="projects/lora-dora.html">
+    <img class="thumb" src="assets/thumb-lora.png" alt="">
     <span><span class="tag">AI training</span><span class="tag">Efficiency</span></span>
     <div class="stat">843× fewer</div>
     <h3>Fine-tuning GPT-2 with LoRA and DoRA</h3>
@@ -102,45 +105,50 @@ HOME = """
     <span class="more">See the results →</span>
   </a>
   <a class="card" href="projects/gan-demo.html">
+    <img class="thumb" src="assets/thumb-gan.png" alt="">
     <span><span class="tag">Interactive</span><span class="tag">Teaching</span></span>
     <h3>Why GANs use a different loss</h3>
     <p class="muted">An interactive explainer you can play with right on the page.</p>
     <span class="more">Try the demo →</span>
   </a>
-</div>
+{CS3420_HOME_CARD}</div>
 """
 
 # ---------------- Projects index ----------------
 PROJECTS = """
 <p class="eyebrow">Projects</p>
 <h1>Work you can check</h1>
-<p class="lede">Each project has its own page with the problem, what I built, the results with a plain-language explanation, and the code itself.</p>
+<p class="lede">Each page shows the problem, what I built, the measured result and the code.</p>
 <div class="grid">
   <a class="card" href="teleoperation.html">
+    <img class="thumb" src="../assets/thumb-teleop.png" alt="">
     <span><span class="tag">Robotics startup</span><span class="tag">Summer 2026</span></span>
     <h3>Force feedback for robot teleoperation</h3>
     <p class="muted">Estimating contact force without a dedicated sensor, and running control code in a real-time system.</p>
     <span class="more">Open →</span>
   </a>
   <a class="card" href="cuda-kernels.html">
+    <img class="thumb" src="../assets/thumb-cuda.png" alt="">
     <span><span class="tag">CS 4787</span><span class="tag">CUDA, C++</span></span>
     <h3>GPU kernels for transformer inference</h3>
     <p class="muted">From a naive kernel to shared-memory tiling to TensorCores, benchmarked against PyTorch.</p>
     <span class="more">Open →</span>
   </a>
   <a class="card" href="lora-dora.html">
+    <img class="thumb" src="../assets/thumb-lora.png" alt="">
     <span><span class="tag">CS 4782</span><span class="tag">PyTorch</span></span>
     <h3>LoRA and DoRA on GPT-2, from scratch</h3>
     <p class="muted">Parameter-efficient fine-tuning without any library, compared across six configurations.</p>
     <span class="more">Open →</span>
   </a>
   <a class="card" href="gan-demo.html">
+    <img class="thumb" src="../assets/thumb-gan.png" alt="">
     <span><span class="tag">Interactive</span><span class="tag">JavaScript</span></span>
     <h3>GAN loss curves demo</h3>
     <p class="muted">A six-step interactive explainer of why the non-saturating loss trains faster.</p>
     <span class="more">Open →</span>
   </a>
-</div>
+{CS3420_PROJ_CARD}</div>
 """
 
 # ---------------- Teleoperation ----------------
@@ -148,15 +156,15 @@ TELEOP = """
 <p class="crumb"><a href="index.html">Projects</a> / Teleoperation</p>
 <p class="eyebrow">Internship, robotics startup, summer 2026</p>
 <h1>Force feedback for robot teleoperation</h1>
-<p class="lede">When a person controls a robot arm remotely, they can't feel what the gripper is touching. My summer work was about giving that sense of touch back to the operator, and getting control code to run reliably on real hardware.</p>
+<p class="lede">When you steer a robot hand remotely, you can't feel how hard it's squeezing. I worked on giving that sense of touch back to the operator without adding a force sensor.</p>
 
-<div class="plain">
-  <strong>In plain language</strong>
-  Imagine steering a robot hand with a controller. Without force feedback, you can crush an object or drop it because you have no idea how hard you are squeezing. Force feedback pushes back on your hand so you can feel the grip.
-</div>
-
-<h2>The problem</h2>
-<p>Force sensors add cost, weight and wiring to a robot. I worked on estimating contact force from signals the robot already has, so the operator could get feedback without adding a dedicated sensor.</p>
+<figure class="diagram">
+  <picture>
+    <source media="(max-width: 600px)" srcset="../assets/teleop-loop-tall.svg">
+    <img src="../assets/teleop-loop.svg" alt="Diagram of the teleoperation loop. The operator moves a hand controller, which sends a move command to the robot arm and gripper, where my control code runs in its real-time system. The robot's existing signals feed a force estimate, made with no added sensor. The estimated force goes to the operator's controller, which pushes back so they can feel the grip, and the operator adjusts. The robot and the force estimate are highlighted as where my work went.">
+  </picture>
+  <figcaption>The loop I worked on. Signals the robot already has stand in for a dedicated force sensor, which would add cost, weight and wiring.</figcaption>
+</figure>
 
 <h2>What I worked on</h2>
 <ul>
@@ -166,9 +174,9 @@ TELEOP = """
 </ul>
 
 <h2>Why it matters to me</h2>
-<p>This was the first time my code had to work on a physical machine instead of a benchmark. Bugs showed up as a robot doing the wrong thing, which made testing and measurement feel very different from coursework.</p>
+<p>It was the first time my code ran on a physical machine, where a bug shows up as a robot doing the wrong thing.</p>
 
-<p class="muted small">The company is early stage, so I'm only sharing what I'm allowed to. I'll add a demo video and results here once they're cleared for public use.</p>
+<p class="muted small">The company is early stage, so I'm only sharing what I'm allowed to.</p>
 """
 
 # ---------------- CUDA ----------------
@@ -176,22 +184,22 @@ CUDA = r"""
 <p class="crumb"><a href="index.html">Projects</a> / GPU kernels</p>
 <p class="eyebrow">CS 4787, Cornell · CUDA, C++, PyTorch</p>
 <h1>GPU kernels for transformer inference</h1>
-<p class="lede">Most of the work a language model does when it answers a question is one operation: multiplying large matrices. I wrote that operation from scratch on a GPU four times, each version smarter than the last, and measured every step.</p>
+<p class="lede">Language models spend most of their time multiplying large matrices. I wrote that operation on a GPU four times and measured each version.</p>
 
 <div class="stats">
   <div class="stat-box"><div class="num">2.5 s → 0.05 s</div><div class="lbl">Time for one 4096 × 4096 multiply, first version vs. TensorCore version</div></div>
   <div class="stat-box"><div class="num">~50–130×</div><div class="lbl">Speedup over my first version, depending on matrix size</div></div>
-  <div class="stat-box"><div class="num">4</div><div class="lbl">Kernel designs, each benchmarked for speed and accuracy</div></div>
+  <div class="stat-box"><div class="num">1 in 70K → 1 in 15B</div><div class="lbl">Rounding error before vs. after mixed precision, at the same speed</div></div>
 </div>
 
 <div class="plain">
-  <strong>What the numbers mean</strong>
-  A task that took my first version about two and a half seconds took my final version about one twentieth of a second. For a chatbot, faster matrix multiplies mean faster answers and fewer GPUs to pay for. For a robot, it means the model can react in time.
+  <strong>Why it matters</strong>
+  Faster multiplies mean faster chatbot answers and fewer GPUs to pay for. For a robot, they mean the model can react in time.
 </div>
 
 <figure>
   <img src="../assets/cuda-benchmark.png" alt="Line chart on a log scale of runtime versus matrix size from 256 to 4096. The naive kernels (sgemm_p1, hgemm_p1) are slowest, reaching about 2.5 to 3.4 seconds at size 4096. Tiled kernels are several times faster. TensorCore kernels hgemm_p3 and hgemm_p4 are about 0.05 to 0.06 seconds at 4096. PyTorch's cuBLAS FP16 is fastest at about 0.003 seconds.">
-  <figcaption>Runtime vs. matrix size (log scale, lower is faster). Each step down is a design change: tiling, then TensorCores. PyTorch (cuBLAS) is still fastest at large sizes, and I explain why below.</figcaption>
+  <figcaption>Runtime vs. matrix size (log scale, lower is faster). Each drop is one design change. PyTorch's cuBLAS is still fastest at large sizes.</figcaption>
 </figure>
 
 <h2>Four versions, one idea each</h2>
@@ -208,11 +216,11 @@ CUDA = r"""
 </table>
 </div>
 
-<h2>Accuracy, not just speed</h2>
-<p>Fast and wrong is useless, so I checked every kernel against a high-precision reference. Keeping the running sum in full precision (version 4) cut the error from about 1 in 70,000 to about 1 in 15 billion, at essentially the same speed. This is the same trade-off that makes mixed-precision training work in practice.</p>
-
-<h2>What I'd do next</h2>
-<p>NVIDIA's cuBLAS still wins at large sizes. The gap comes from techniques I left out on purpose: larger tiles with register blocking, staging TensorCore inputs in shared memory, double buffering to hide memory delays, avoiding shared-memory bank conflicts, and autotuning per GPU. Those are my next steps, roughly in order of expected payoff.</p>
+<details>
+  <summary>Technical notes: accuracy checks and what I'd do next</summary>
+  <p>I checked every kernel against a high-precision reference. Keeping the running sum in full precision (version 4) cut the error from about 1 in 70,000 to about 1 in 15 billion at essentially the same speed, the same trade-off that makes mixed-precision training work.</p>
+  <p>cuBLAS still wins at large sizes because of techniques I left out on purpose: register blocking, staging TensorCore inputs in shared memory, double buffering, avoiding bank conflicts, and autotuning per GPU. Those are my next steps, roughly in order of payoff.</p>
+</details>
 
 <details>
   <summary>See the TensorCore kernel (CUDA)</summary>
@@ -247,7 +255,7 @@ LORA = """
 <p class="crumb"><a href="index.html">Projects</a> / LoRA and DoRA</p>
 <p class="eyebrow">CS 4782 Deep Learning, Cornell · PyTorch</p>
 <h1>Fine-tuning GPT-2 with LoRA and DoRA, from scratch</h1>
-<p class="lede">Adapting a language model to new text usually means retraining all of its 124 million settings. LoRA freezes the model and trains a tiny add-on instead. I implemented LoRA and its newer extension DoRA myself, with no fine-tuning library, and compared six setups.</p>
+<p class="lede">Adapting a language model usually means retraining all 124 million of its settings. LoRA trains a tiny add-on instead. I built LoRA and its extension DoRA from scratch and compared six setups.</p>
 
 <div class="stats">
   <div class="stat-box"><div class="num">843×</div><div class="lbl">Fewer trainable parameters with LoRA r=4 (147K vs. 124M)</div></div>
@@ -256,8 +264,8 @@ LORA = """
 </div>
 
 <div class="plain">
-  <strong>What the numbers mean</strong>
-  Perplexity measures how surprised a model is by new text. Lower means it predicts better. Training only a small add-on, 843 times smaller than the full model, gave a better result than retraining everything. That means cheaper training and a much smaller file to store for each new task.
+  <strong>Why it matters</strong>
+  Perplexity measures how surprised a model is by new text, so lower is better. A tiny add-on beat retraining the whole model, so each new task is cheaper to train and store.
 </div>
 
 <figure>
@@ -281,7 +289,7 @@ LORA = """
 </div>
 
 <h2>The surprise</h2>
-<p>I expected LoRA to roughly match full fine-tuning, not beat it. The training curves explain why: full fine-tuning starts overfitting WikiText-2's small training set after the first epoch, while LoRA's small add-on can't memorize as much, so it generalizes better.</p>
+<p>I expected LoRA to match full fine-tuning, not beat it. The curves show why: full fine-tuning starts memorizing the small training set after one epoch, while the small add-on can't, so it generalizes better.</p>
 <figure>
   <img src="../assets/lora-curves.png" alt="Line chart of validation perplexity over three epochs. Full fine-tuning gets worse, rising from about 27.8 to 32.1, while all four LoRA and DoRA setups keep improving, ending between 25.2 and 25.7.">
   <figcaption>Validation perplexity by epoch. Full fine-tuning gets worse after epoch 1 while the adapters keep improving.</figcaption>
@@ -309,11 +317,11 @@ GAN = """
 <p class="crumb"><a href="index.html">Projects</a> / GAN loss demo</p>
 <p class="eyebrow">Interactive explainer · HTML, CSS, JavaScript</p>
 <h1>Why GANs use a different loss</h1>
-<p class="lede">A GAN trains two networks against each other. The textbook loss gives the generator almost no signal early in training, exactly when it needs the most help. I built this demo so you can see and feel that problem, then see the fix.</p>
+<p class="lede">The textbook GAN loss gives the generator almost no signal early in training, when it needs help most. This demo lets you see that problem and the fix.</p>
 
 <div class="plain">
   <strong>In plain language</strong>
-  Picture a student who gets almost no feedback while they are worst at a skill, and lots of feedback only once they are already good. The fix in this demo flips that, so the student gets the strongest feedback early on.
+  Picture a student who gets almost no feedback while they're worst at a skill. The fix flips that, so feedback is strongest early on.
 </div>
 
 <div class="iframe-wrap">
@@ -325,7 +333,7 @@ GAN = """
 <p>The non-saturating loss is not my idea. Goodfellow et al. proposed it in the original GAN paper (2014). What I made is this demo and its explanations: the design, the visuals, the simulation and the code.</p>
 
 <h2>How it's built</h2>
-<p>The demo walks through six steps: the two loss formulas side by side, live gradient meters that show the stall, proof that both losses end in the same place, a speed race where each bar moves at the speed of its gradient, a small training simulation, and a free exploration mode.</p>
+<p>Six steps: the two losses side by side, live gradient meters, proof both end in the same place, a speed race, a small training simulation, and free exploration.</p>
 """
 
 # ---------------- About ----------------
@@ -337,15 +345,18 @@ ABOUT = """
 <div class="two">
   <div>
     <h2>On the court</h2>
-    <p>I was named captain as a junior after our team graduated eight seniors, so a young roster had to rebuild its standards fast. As captain I coordinate training and recruitment for more than 15 athletes. Before Cornell, I won gold for Team USA at the 2022 Pan American Junior Games.</p>
+    <p>I became captain as a junior, after we graduated eight seniors, and helped a young roster rebuild its standards. I coordinate training and recruitment for 15+ athletes, and won Team USA gold at the 2022 Pan American Junior Games.</p>
   </div>
   <div>
     <h2>In the lab</h2>
-    <p>On my projects I run controlled comparisons, read the measured results instead of the hoped-for ones, and change one thing at a time. My <a href="projects/cuda-kernels.html">GPU kernels</a> went through four versions that way, and my <a href="projects/lora-dora.html">LoRA project</a> found a result I didn't expect because I measured it.</p>
+    <p>I change one thing at a time and trust the measurement over the hope. My <a href="projects/cuda-kernels.html">GPU kernels</a> went through four versions that way, and my <a href="projects/lora-dora.html">LoRA project</a> turned up a result I didn't expect.</p>
   </div>
 </div>
 
 <h2>The loop</h2>
+<figure class="diagram loop-svg">
+  <img src="assets/squash-loop.svg" alt="A circular four-step loop. 1, Try: in squash, run a drill with one intention; in robotics, run an experiment with one question. 2, Observe: watch where the ball lands and review the match; read the results and failure logs. 3, Adjust: change one thing in the game plan; change one variable in the next build. 4, Repeat: go again next practice with what you learned; run the next version and measure. Then back to Try.">
+</figure>
 <ol class="loop" aria-label="Four-stage loop: Try, Observe, Adjust, Repeat">
   <li><b>1. Try</b>
     <p class="side"><span>Squash</span>Run a drill with one specific intention.</p>
@@ -394,6 +405,67 @@ CONTACT = """
 <p><strong>Cornell University, College of Engineering</strong>, Class of 2027<br>
 B.S. Computer Science, machine learning concentration</p>
 """
+
+# ---------------- Reflex Duel (CS 3420 / ECE 3140) ----------------
+CS3420_URL = "https://www.youtube-nocookie.com/embed/EYeT3OXSJQw"
+CS3420_TITLE = "Reflex Duel"
+CS3420_ONE_LINE = "A two-player reaction game on a microcontroller: hit the matching button before the light goes out."
+CS3420 = f"""
+<p class="crumb"><a href="index.html">Projects</a> / Reflex Duel</p>
+<p class="eyebrow">CS 3420 / ECE 3140 Embedded Systems, Cornell · with Parsa Tehranipoor · C</p>
+<h1>Reflex Duel: a two-player reaction game</h1>
+<p class="lede">A red or green light flashes after a random delay, and you have to hit the matching button before it goes out. Two players get the same conditions, and the higher score wins.</p>
+
+<div class="video-wrap">
+  <iframe src="{CS3420_URL}" title="Reflex Duel gameplay demo" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<div class="stats">
+  <div class="stat-box"><div class="num">30</div><div class="lbl">Rounds per player, 10 at each difficulty level</div></div>
+  <div class="stat-box"><div class="num">3 levels</div><div class="lbl">Easy, medium, hard: each one shortens the window to react</div></div>
+  <div class="stat-box"><div class="num">3 tasks</div><div class="lbl">Light, buttons and display share one processor in real time</div></div>
+</div>
+
+<div class="plain">
+  <strong>Why it matters</strong>
+  The board has to catch every press on time while it also runs the lights and the display. A robot controller has the same problem.
+</div>
+
+<h2>My part</h2>
+<ul>
+  <li>Integrated the EDF real-time scheduler, adapted from a course lab, that runs the game's three tasks.</li>
+  <li>Set up the hardware timer, the light stimulus, the button inputs and the difficulty levels.</li>
+  <li>Handled system debugging. Parsa built the display, score tracking and button polling, and we integrated and tested together.</li>
+</ul>
+
+<h2>What was hard</h2>
+<p>The board crashed on startup. We traced it to a timer set for the wrong clock speed, too little memory, and a display task that never gave the processor back.</p>
+
+<details>
+  <summary>Technical notes: the startup crash fixes</summary>
+  <ul>
+    <li>PIT load values recomputed for the 48 MHz clock (150000/15000 to 480000/48000).</li>
+    <li>Heap raised from 0x800 to 0x2000 bytes so malloc would stop failing.</li>
+    <li>Real-time stack raised from 20 to 100.</li>
+    <li>task_display changed to run once and return, since its loop starved task_input.</li>
+    <li>RNG bits shifted after the fixed seed kept choosing green.</li>
+  </ul>
+  <p>Hardware: FRDM-KL46Z, onboard LEDs, SW1 and SW3, segment LCD. Scheduling is EDF, adapted from a course lab.</p>
+</details>
+
+<p class="small muted">Full write-up: <a href="https://pages.github.coecis.cornell.edu/ece3140-spr2026/at846-pt427/">course project page</a> (Cornell login may be required).</p>
+"""
+CS3420_CARD = '''  <a class="card" href="{pre}cs3420.html">
+    <img class="thumb" src="{a}assets/thumb-reflex.svg" alt="">
+    <span><span class="tag">Embedded</span><span class="tag">Video</span></span>
+    <h3>{t}</h3>
+    <p class="muted">{d}</p>
+    <span class="more">Watch the demo →</span>
+  </a>
+'''
+HOME = HOME.replace("{CS3420_HOME_CARD}", CS3420_CARD.format(pre="projects/", a="", t=CS3420_TITLE, d=CS3420_ONE_LINE))
+PROJECTS = PROJECTS.replace("{CS3420_PROJ_CARD}", CS3420_CARD.format(pre="", a="../", t=CS3420_TITLE, d=CS3420_ONE_LINE))
+page("projects/cs3420.html", "Reflex Duel", "projects", CS3420, CS3420_ONE_LINE)
 
 page("index.html", "Home", "home", HOME, "Arnav Tevatia, Cornell CS senior building ML systems for robotics and physical AI.")
 page("projects/index.html", "Projects", "projects", PROJECTS, "Engineering projects by Arnav Tevatia.")

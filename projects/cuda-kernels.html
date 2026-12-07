@@ -27,22 +27,22 @@
 <p class="crumb"><a href="index.html">Projects</a> / GPU kernels</p>
 <p class="eyebrow">CS 4787, Cornell · CUDA, C++, PyTorch</p>
 <h1>GPU kernels for transformer inference</h1>
-<p class="lede">Most of the work a language model does when it answers a question is one operation: multiplying large matrices. I wrote that operation from scratch on a GPU four times, each version smarter than the last, and measured every step.</p>
+<p class="lede">Language models spend most of their time multiplying large matrices. I wrote that operation on a GPU four times and measured each version.</p>
 
 <div class="stats">
   <div class="stat-box"><div class="num">2.5 s → 0.05 s</div><div class="lbl">Time for one 4096 × 4096 multiply, first version vs. TensorCore version</div></div>
   <div class="stat-box"><div class="num">~50–130×</div><div class="lbl">Speedup over my first version, depending on matrix size</div></div>
-  <div class="stat-box"><div class="num">4</div><div class="lbl">Kernel designs, each benchmarked for speed and accuracy</div></div>
+  <div class="stat-box"><div class="num">1 in 70K → 1 in 15B</div><div class="lbl">Rounding error before vs. after mixed precision, at the same speed</div></div>
 </div>
 
 <div class="plain">
-  <strong>What the numbers mean</strong>
-  A task that took my first version about two and a half seconds took my final version about one twentieth of a second. For a chatbot, faster matrix multiplies mean faster answers and fewer GPUs to pay for. For a robot, it means the model can react in time.
+  <strong>Why it matters</strong>
+  Faster multiplies mean faster chatbot answers and fewer GPUs to pay for. For a robot, they mean the model can react in time.
 </div>
 
 <figure>
   <img src="../assets/cuda-benchmark.png" alt="Line chart on a log scale of runtime versus matrix size from 256 to 4096. The naive kernels (sgemm_p1, hgemm_p1) are slowest, reaching about 2.5 to 3.4 seconds at size 4096. Tiled kernels are several times faster. TensorCore kernels hgemm_p3 and hgemm_p4 are about 0.05 to 0.06 seconds at 4096. PyTorch's cuBLAS FP16 is fastest at about 0.003 seconds.">
-  <figcaption>Runtime vs. matrix size (log scale, lower is faster). Each step down is a design change: tiling, then TensorCores. PyTorch (cuBLAS) is still fastest at large sizes, and I explain why below.</figcaption>
+  <figcaption>Runtime vs. matrix size (log scale, lower is faster). Each drop is one design change. PyTorch's cuBLAS is still fastest at large sizes.</figcaption>
 </figure>
 
 <h2>Four versions, one idea each</h2>
@@ -59,11 +59,11 @@
 </table>
 </div>
 
-<h2>Accuracy, not just speed</h2>
-<p>Fast and wrong is useless, so I checked every kernel against a high-precision reference. Keeping the running sum in full precision (version 4) cut the error from about 1 in 70,000 to about 1 in 15 billion, at essentially the same speed. This is the same trade-off that makes mixed-precision training work in practice.</p>
-
-<h2>What I'd do next</h2>
-<p>NVIDIA's cuBLAS still wins at large sizes. The gap comes from techniques I left out on purpose: larger tiles with register blocking, staging TensorCore inputs in shared memory, double buffering to hide memory delays, avoiding shared-memory bank conflicts, and autotuning per GPU. Those are my next steps, roughly in order of expected payoff.</p>
+<details>
+  <summary>Technical notes: accuracy checks and what I'd do next</summary>
+  <p>I checked every kernel against a high-precision reference. Keeping the running sum in full precision (version 4) cut the error from about 1 in 70,000 to about 1 in 15 billion at essentially the same speed, the same trade-off that makes mixed-precision training work.</p>
+  <p>cuBLAS still wins at large sizes because of techniques I left out on purpose: register blocking, staging TensorCore inputs in shared memory, double buffering, avoiding bank conflicts, and autotuning per GPU. Those are my next steps, roughly in order of payoff.</p>
+</details>
 
 <details>
   <summary>See the TensorCore kernel (CUDA)</summary>
