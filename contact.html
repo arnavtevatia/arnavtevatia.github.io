@@ -34,7 +34,7 @@
 <div class="grid">
   <a class="card" href="https://www.linkedin.com/in/arnav-tevatia">
     <h3>LinkedIn</h3>
-    <p class="muted">The best way to reach me and see my full experience.</p>
+    <p class="muted">The best way to reach me.</p>
     <span class="more">linkedin.com/in/arnav-tevatia</span>
   </a>
   <a class="card" href="https://github.com/arnavtevatia">
@@ -44,9 +44,80 @@
   </a>
 </div>
 
+<h2 id="experience">Experience</h2>
+<ol class="xp">
+  <li>
+    <div class="when"><span class="tag live">Now</span>Sep 2026 – present<br>Ithaca, NY</div>
+    <div>
+      <h3>Undergraduate Researcher</h3>
+      <p class="org">Bindel Research Group, Cornell</p>
+      <ul>
+        <li>Building a Rust framework for asynchronous parallel optimization with a small student team, extending Professor David Bindel's open-source Python framework, POAP.</li>
+        <li>Built for problems where each trial is an expensive simulation: a cheap approximate model picks which trials to run next, and those run across many workers at once.</li>
+      </ul>
+    </div>
+  </li>
+  <li>
+    <div class="when">May – Aug 2026<br>Mountain View, CA</div>
+    <div>
+      <h3>ML Systems Engineer Intern</h3>
+      <p class="org">Frontier Machines</p>
+      <ul>
+        <li>Deployed force-controlled grasping on a 300 Hz real-time Rust control stack, cutting close-to-hold time from 4–5 s to under 0.6 s.</li>
+        <li>Designed sensorless force feedback that estimates contact torque with no force/torque sensor, cutting held-out error 22%. <a href="projects/teleoperation.html">Project page</a></li>
+        <li>Built a photosensor rig to measure the VR teleoperation stack's glass-to-glass latency (76 ms median), and cut Jetson video encode latency from 19 to 7 ms.</li>
+        <li>Built a relay splitting live robot sessions 50/50 between two vision-language-action models, producing a 381-episode A/B dataset for Physical Intelligence.</li>
+      </ul>
+    </div>
+  </li>
+  <li>
+    <div class="when">Jun – Aug 2025<br>Houston, TX</div>
+    <div>
+      <h3>ML Engineer Intern</h3>
+      <p class="org">Greenflash Infra</p>
+      <ul>
+        <li>Built ML forecasts of solar and wind output for a 1 GW+ battery storage portfolio on the Texas grid (ERCOT), across 4 sites.</li>
+        <li>Built data pipelines processing 100K+ market intervals, plus pricing models and SQL/Pandas backtests of trading strategies.</li>
+      </ul>
+    </div>
+  </li>
+  <li>
+    <div class="when">May – Aug 2024<br>SF Bay Area</div>
+    <div>
+      <h3>Full Stack Engineer Intern</h3>
+      <p class="org">Sense</p>
+      <ul>
+        <li>Made asynchronous data pipelines (Python, PostgreSQL, AWS) 25% faster and more stable across millions of records.</li>
+        <li>Built and evaluated an LLM response system with prompt templates and guardrails, tested on 10K+ past recruiter conversations.</li>
+      </ul>
+    </div>
+  </li>
+</ol>
+
 <h2>Education</h2>
-<p><strong>Cornell University, College of Engineering</strong>, Class of 2027<br>
-B.S. Computer Science, machine learning concentration</p>
+<p><strong>Cornell University, College of Engineering</strong>, Aug 2023 – May 2027<br>
+B.S. Computer Science (machine learning concentration) and Applied Engineering Physics</p>
+
+<h3>Relevant coursework</h3>
+<div class="courses">
+  <ul>
+    <li><code>CS 5414</code>Distributed Systems</li>
+    <li><code>CS 4414</code>Systems Programming</li>
+    <li><code>CS 4787</code><a href="projects/cuda-kernels.html">Large-Scale Machine Learning</a></li>
+    <li><code>CS 4782</code><a href="projects/lora-dora.html">Deep Learning</a></li>
+    <li><code>CS 4820</code>Algorithms</li>
+    <li><code>CS 3420</code><a href="projects/cs3420.html">Embedded Systems</a></li>
+    <li><code>CS 4320</code>Databases</li>
+    <li><code>CS 3110</code>Functional Programming</li>
+  </ul>
+  <ul>
+    <li><code>AEP 3630</code>Electronic Circuits</li>
+    <li><code>AEP 3200/4200</code>Mathematical Physics</li>
+    <li><code>AEP 3610</code>Quantum Mechanics</li>
+    <li><code>AEP 3330</code>Mechanics of Particles and Solid Bodies</li>
+  </ul>
+</div>
+<p class="small muted">Course names link to the project I built in that class.</p>
 
 </main>
 <footer class="site">

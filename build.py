@@ -74,11 +74,13 @@ HOME = """
   <aside class="hero-card" aria-label="Quick facts">
     <h2>At a glance</h2>
     <ul>
-      <li>B.S. Computer Science, ML concentration, Cornell 2027</li>
-      <li>Robotics internship: teleoperation and force feedback (summer 2026)</li>
+      <li>B.S. Computer Science and Applied Engineering Physics, Cornell 2027</li>
+      <li>ML systems intern at Frontier Machines: real-time robot control and teleoperation (summer 2026)</li>
+      <li>Undergraduate researcher, Bindel group: parallel optimization in Rust</li>
       <li>Captain, Cornell Division I Men's Squash</li>
       <li>Team USA gold medalist, 2022 Pan American Junior Games</li>
     </ul>
+    <a class="hero-link" href="contact.html#experience">Full experience</a>
   </aside>
 </section>
 
@@ -184,16 +186,16 @@ CUDA = r"""
 <h1>GPU kernels for transformer inference</h1>
 <p class="lede">Language models spend most of their time multiplying large matrices. I wrote that operation on a GPU four times and measured each version.</p>
 
-<div class="stats">
-  <div class="stat-box"><div class="num">2.5 s → 0.05 s</div><div class="lbl">Time for one 4096 × 4096 multiply, first version vs. TensorCore version</div></div>
-  <div class="stat-box"><div class="num">~50–130×</div><div class="lbl">Speedup over my first version, depending on matrix size</div></div>
-  <div class="stat-box"><div class="num">1 in 70K → 1 in 15B</div><div class="lbl">Rounding error before vs. after mixed precision, at the same speed</div></div>
-</div>
-
-<div class="plain">
-  <strong>Why it matters</strong>
-  Faster multiplies mean faster chatbot answers and fewer GPUs to pay for. For a robot, they mean the model can react in time.
-</div>
+<table class="readout">
+  <caption>Result log · first version vs. final version</caption>
+  <thead><tr><th>Measured</th><th>v1 naive</th><th>v4 final</th><th class="scale" aria-hidden="true"></th></tr></thead>
+  <tbody>
+    <tr><td>One 4096 × 4096 multiply</td><td>2.5 s</td><td class="win">0.05 s</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:2%"></i></td></tr>
+    <tr><td>Speedup</td><td>1×</td><td class="win">50–130×</td><td class="scale note">depends on matrix size</td></tr>
+    <tr><td>Rounding error</td><td>1 in 70K</td><td class="win">1 in 15B</td><td class="scale note">at the same speed</td></tr>
+  </tbody>
+</table>
+<p>Faster multiplies mean faster model answers and fewer GPUs to pay for. On a robot, they decide whether the model can react in time.</p>
 
 <figure>
   <img src="../assets/cuda-benchmark.png" alt="Line chart on a log scale of runtime versus matrix size from 256 to 4096. The naive kernels (sgemm_p1, hgemm_p1) are slowest, reaching about 2.5 to 3.4 seconds at size 4096. Tiled kernels are several times faster. TensorCore kernels hgemm_p3 and hgemm_p4 are about 0.05 to 0.06 seconds at 4096. PyTorch's cuBLAS FP16 is fastest at about 0.003 seconds.">
@@ -255,16 +257,15 @@ LORA = """
 <h1>Fine-tuning GPT-2 with LoRA and DoRA, from scratch</h1>
 <p class="lede">Adapting a language model usually means retraining all 124 million of its settings. LoRA trains a tiny add-on instead. I built LoRA and its extension DoRA from scratch and compared six setups.</p>
 
-<div class="stats">
-  <div class="stat-box"><div class="num">843×</div><div class="lbl">Fewer trainable parameters with LoRA r=4 (147K vs. 124M)</div></div>
-  <div class="stat-box"><div class="num">32.13 → 25.65</div><div class="lbl">Perplexity, full fine-tuning vs. LoRA r=4 (lower is better)</div></div>
-  <div class="stat-box"><div class="num">25.22</div><div class="lbl">Best perplexity, from my DoRA extension at r=8</div></div>
-</div>
-
-<div class="plain">
-  <strong>Why it matters</strong>
-  Perplexity measures how surprised a model is by new text, so lower is better. A tiny add-on beat retraining the whole model, so each new task is cheaper to train and store.
-</div>
+<table class="readout">
+  <caption>Result log · retraining everything vs. a LoRA add-on</caption>
+  <thead><tr><th>Measured</th><th>Full fine-tune</th><th>LoRA r=4</th><th class="scale" aria-hidden="true"></th></tr></thead>
+  <tbody>
+    <tr><td>Settings trained</td><td>124M</td><td class="win">147K</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:.5%"></i></td></tr>
+    <tr><td>Perplexity (lower is better)</td><td>32.13</td><td class="win">25.65</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:80%"></i></td></tr>
+  </tbody>
+</table>
+<p>Perplexity measures how surprised a model is by new text. An add-on 843 times smaller than the model beat retraining all of it, so each new task is cheaper to train and store. My DoRA extension did slightly better still, reaching 25.22 at r=8.</p>
 
 <figure>
   <img src="../assets/lora-perplexity.png" alt="Bar chart of validation perplexity, lower is better. Frozen GPT-2 36.08, full fine-tune 32.13, LoRA r=4 25.65, LoRA r=8 25.26, DoRA r=4 25.50, DoRA r=8 25.22.">
@@ -317,10 +318,7 @@ GAN = """
 <h1>Why GANs use a different loss</h1>
 <p class="lede">The textbook GAN loss gives the generator almost no signal early in training, when it needs help most. This demo lets you see that problem and the fix.</p>
 
-<div class="plain">
-  <strong>In plain language</strong>
-  Picture a student who gets almost no feedback while they're worst at a skill. The fix flips that, so feedback is strongest early on.
-</div>
+<p>Think of a student who gets almost no feedback while they're worst at a skill. The fix flips that, so feedback is strongest early on.</p>
 
 <figure class="demo" id="gan-demo" aria-label="Live interactive demo">
   <div class="demo-bar">
@@ -389,7 +387,8 @@ ABOUT = """
 
 <h2>Outside of engineering</h2>
 <ul>
-  <li>Community Outreach Chair, Men of Color in Athletics (MOCA)</li>
+  <li>Founding member and e-board (Community Outreach Chair), Men of Color in Athletics (MOCA)</li>
+  <li>Member, Student-Athlete Advisory Committee (SAAC)</li>
   <li>Member, Sigma Pi</li>
 </ul>
 """
@@ -403,7 +402,7 @@ CONTACT = """
 <div class="grid">
   <a class="card" href="https://www.linkedin.com/in/arnav-tevatia">
     <h3>LinkedIn</h3>
-    <p class="muted">The best way to reach me and see my full experience.</p>
+    <p class="muted">The best way to reach me.</p>
     <span class="more">linkedin.com/in/arnav-tevatia</span>
   </a>
   <a class="card" href="https://github.com/arnavtevatia">
@@ -413,9 +412,80 @@ CONTACT = """
   </a>
 </div>
 
+<h2 id="experience">Experience</h2>
+<ol class="xp">
+  <li>
+    <div class="when"><span class="tag live">Now</span>Sep 2026 – present<br>Ithaca, NY</div>
+    <div>
+      <h3>Undergraduate Researcher</h3>
+      <p class="org">Bindel Research Group, Cornell</p>
+      <ul>
+        <li>Building a Rust framework for asynchronous parallel optimization with a small student team, extending Professor David Bindel's open-source Python framework, POAP.</li>
+        <li>Built for problems where each trial is an expensive simulation: a cheap approximate model picks which trials to run next, and those run across many workers at once.</li>
+      </ul>
+    </div>
+  </li>
+  <li>
+    <div class="when">May – Aug 2026<br>Mountain View, CA</div>
+    <div>
+      <h3>ML Systems Engineer Intern</h3>
+      <p class="org">Frontier Machines</p>
+      <ul>
+        <li>Deployed force-controlled grasping on a 300 Hz real-time Rust control stack, cutting close-to-hold time from 4–5 s to under 0.6 s.</li>
+        <li>Designed sensorless force feedback that estimates contact torque with no force/torque sensor, cutting held-out error 22%. <a href="projects/teleoperation.html">Project page</a></li>
+        <li>Built a photosensor rig to measure the VR teleoperation stack's glass-to-glass latency (76 ms median), and cut Jetson video encode latency from 19 to 7 ms.</li>
+        <li>Built a relay splitting live robot sessions 50/50 between two vision-language-action models, producing a 381-episode A/B dataset for Physical Intelligence.</li>
+      </ul>
+    </div>
+  </li>
+  <li>
+    <div class="when">Jun – Aug 2025<br>Houston, TX</div>
+    <div>
+      <h3>ML Engineer Intern</h3>
+      <p class="org">Greenflash Infra</p>
+      <ul>
+        <li>Built ML forecasts of solar and wind output for a 1 GW+ battery storage portfolio on the Texas grid (ERCOT), across 4 sites.</li>
+        <li>Built data pipelines processing 100K+ market intervals, plus pricing models and SQL/Pandas backtests of trading strategies.</li>
+      </ul>
+    </div>
+  </li>
+  <li>
+    <div class="when">May – Aug 2024<br>SF Bay Area</div>
+    <div>
+      <h3>Full Stack Engineer Intern</h3>
+      <p class="org">Sense</p>
+      <ul>
+        <li>Made asynchronous data pipelines (Python, PostgreSQL, AWS) 25% faster and more stable across millions of records.</li>
+        <li>Built and evaluated an LLM response system with prompt templates and guardrails, tested on 10K+ past recruiter conversations.</li>
+      </ul>
+    </div>
+  </li>
+</ol>
+
 <h2>Education</h2>
-<p><strong>Cornell University, College of Engineering</strong>, Class of 2027<br>
-B.S. Computer Science, machine learning concentration</p>
+<p><strong>Cornell University, College of Engineering</strong>, Aug 2023 – May 2027<br>
+B.S. Computer Science (machine learning concentration) and Applied Engineering Physics</p>
+
+<h3>Relevant coursework</h3>
+<div class="courses">
+  <ul>
+    <li><code>CS 5414</code>Distributed Systems</li>
+    <li><code>CS 4414</code>Systems Programming</li>
+    <li><code>CS 4787</code><a href="projects/cuda-kernels.html">Large-Scale Machine Learning</a></li>
+    <li><code>CS 4782</code><a href="projects/lora-dora.html">Deep Learning</a></li>
+    <li><code>CS 4820</code>Algorithms</li>
+    <li><code>CS 3420</code><a href="projects/cs3420.html">Embedded Systems</a></li>
+    <li><code>CS 4320</code>Databases</li>
+    <li><code>CS 3110</code>Functional Programming</li>
+  </ul>
+  <ul>
+    <li><code>AEP 3630</code>Electronic Circuits</li>
+    <li><code>AEP 3200/4200</code>Mathematical Physics</li>
+    <li><code>AEP 3610</code>Quantum Mechanics</li>
+    <li><code>AEP 3330</code>Mechanics of Particles and Solid Bodies</li>
+  </ul>
+</div>
+<p class="small muted">Course names link to the project I built in that class.</p>
 """
 
 # ---------------- Reflex Duel (CS 3420 / ECE 3140) ----------------
@@ -432,16 +502,14 @@ CS3420 = f"""
   <iframe src="{CS3420_URL}" title="Reflex Duel gameplay demo" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
 </div>
 
-<div class="stats">
-  <div class="stat-box"><div class="num">30</div><div class="lbl">Rounds per player, 10 at each difficulty level</div></div>
-  <div class="stat-box"><div class="num">3 levels</div><div class="lbl">Easy, medium, hard: each one shortens the window to react</div></div>
-  <div class="stat-box"><div class="num">3 tasks</div><div class="lbl">Light, buttons and display share one processor in real time</div></div>
-</div>
+<dl class="specs">
+  <div><dt>Players</dt><dd>2, same conditions</dd></div>
+  <div><dt>Rounds</dt><dd>30 each, 10 per level</dd></div>
+  <div><dt>Difficulty</dt><dd>3 levels, shorter window each</dd></div>
+  <div><dt>Real-time tasks</dt><dd>3 on one processor</dd></div>
+</dl>
 
-<div class="plain">
-  <strong>Why it matters</strong>
-  The board has to catch every press on time while it also runs the lights and the display. A robot controller has the same problem.
-</div>
+<p>The board has to catch every press on time while it also runs the lights and the display. A robot controller has the same problem.</p>
 
 <h2>My part</h2>
 <ul>

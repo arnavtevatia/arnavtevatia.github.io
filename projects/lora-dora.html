@@ -32,16 +32,15 @@
 <h1>Fine-tuning GPT-2 with LoRA and DoRA, from scratch</h1>
 <p class="lede">Adapting a language model usually means retraining all 124 million of its settings. LoRA trains a tiny add-on instead. I built LoRA and its extension DoRA from scratch and compared six setups.</p>
 
-<div class="stats">
-  <div class="stat-box"><div class="num">843×</div><div class="lbl">Fewer trainable parameters with LoRA r=4 (147K vs. 124M)</div></div>
-  <div class="stat-box"><div class="num">32.13 → 25.65</div><div class="lbl">Perplexity, full fine-tuning vs. LoRA r=4 (lower is better)</div></div>
-  <div class="stat-box"><div class="num">25.22</div><div class="lbl">Best perplexity, from my DoRA extension at r=8</div></div>
-</div>
-
-<div class="plain">
-  <strong>Why it matters</strong>
-  Perplexity measures how surprised a model is by new text, so lower is better. A tiny add-on beat retraining the whole model, so each new task is cheaper to train and store.
-</div>
+<table class="readout">
+  <caption>Result log · retraining everything vs. a LoRA add-on</caption>
+  <thead><tr><th>Measured</th><th>Full fine-tune</th><th>LoRA r=4</th><th class="scale" aria-hidden="true"></th></tr></thead>
+  <tbody>
+    <tr><td>Settings trained</td><td>124M</td><td class="win">147K</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:.5%"></i></td></tr>
+    <tr><td>Perplexity (lower is better)</td><td>32.13</td><td class="win">25.65</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:80%"></i></td></tr>
+  </tbody>
+</table>
+<p>Perplexity measures how surprised a model is by new text. An add-on 843 times smaller than the model beat retraining all of it, so each new task is cheaper to train and store. My DoRA extension did slightly better still, reaching 25.22 at r=8.</p>
 
 <figure>
   <img src="../assets/lora-perplexity.png" alt="Bar chart of validation perplexity, lower is better. Frozen GPT-2 36.08, full fine-tune 32.13, LoRA r=4 25.65, LoRA r=8 25.26, DoRA r=4 25.50, DoRA r=8 25.22.">

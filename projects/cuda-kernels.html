@@ -32,16 +32,16 @@
 <h1>GPU kernels for transformer inference</h1>
 <p class="lede">Language models spend most of their time multiplying large matrices. I wrote that operation on a GPU four times and measured each version.</p>
 
-<div class="stats">
-  <div class="stat-box"><div class="num">2.5 s → 0.05 s</div><div class="lbl">Time for one 4096 × 4096 multiply, first version vs. TensorCore version</div></div>
-  <div class="stat-box"><div class="num">~50–130×</div><div class="lbl">Speedup over my first version, depending on matrix size</div></div>
-  <div class="stat-box"><div class="num">1 in 70K → 1 in 15B</div><div class="lbl">Rounding error before vs. after mixed precision, at the same speed</div></div>
-</div>
-
-<div class="plain">
-  <strong>Why it matters</strong>
-  Faster multiplies mean faster chatbot answers and fewer GPUs to pay for. For a robot, they mean the model can react in time.
-</div>
+<table class="readout">
+  <caption>Result log · first version vs. final version</caption>
+  <thead><tr><th>Measured</th><th>v1 naive</th><th>v4 final</th><th class="scale" aria-hidden="true"></th></tr></thead>
+  <tbody>
+    <tr><td>One 4096 × 4096 multiply</td><td>2.5 s</td><td class="win">0.05 s</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:2%"></i></td></tr>
+    <tr><td>Speedup</td><td>1×</td><td class="win">50–130×</td><td class="scale note">depends on matrix size</td></tr>
+    <tr><td>Rounding error</td><td>1 in 70K</td><td class="win">1 in 15B</td><td class="scale note">at the same speed</td></tr>
+  </tbody>
+</table>
+<p>Faster multiplies mean faster model answers and fewer GPUs to pay for. On a robot, they decide whether the model can react in time.</p>
 
 <figure>
   <img src="../assets/cuda-benchmark.png" alt="Line chart on a log scale of runtime versus matrix size from 256 to 4096. The naive kernels (sgemm_p1, hgemm_p1) are slowest, reaching about 2.5 to 3.4 seconds at size 4096. Tiled kernels are several times faster. TensorCore kernels hgemm_p3 and hgemm_p4 are about 0.05 to 0.06 seconds at 4096. PyTorch's cuBLAS FP16 is fastest at about 0.003 seconds.">
