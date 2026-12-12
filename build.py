@@ -25,6 +25,9 @@ def page(path, title, active, body, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | Arnav Tevatia</title>
 <meta name="description" content="{desc}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="{pre}assets/style.css">
 </head>
 <body>
@@ -80,13 +83,14 @@ HOME = """
 </section>
 
 <h2>Featured work</h2>
+<p class="muted">Three projects that show what I do best. The rest are on the <a href="projects/index.html">projects page</a>.</p>
 <div class="grid">
   <a class="card" href="projects/teleoperation.html">
     <img class="thumb" src="assets/thumb-teleop.png" alt="">
     <span><span class="tag">Real robots</span><span class="tag">Internship</span></span>
     <h3>Force feedback for robot teleoperation</h3>
     <p class="muted">Letting a human operator feel what a robot touches, without adding a force sensor.</p>
-    <span class="more">Read the project →</span>
+    <span class="more">Read the project</span>
   </a>
   <a class="card" href="projects/cuda-kernels.html">
     <img class="thumb" src="assets/thumb-cuda.png" alt="">
@@ -94,7 +98,7 @@ HOME = """
     <div class="stat">2.5 s → 0.05 s</div>
     <h3>GPU kernels for transformer inference</h3>
     <p class="muted">The same math, rewritten four times until it ran 50 to 130 times faster.</p>
-    <span class="more">See the results →</span>
+    <span class="more">See the results</span>
   </a>
   <a class="card" href="projects/lora-dora.html">
     <img class="thumb" src="assets/thumb-lora.png" alt="">
@@ -102,16 +106,10 @@ HOME = """
     <div class="stat">843× fewer</div>
     <h3>Fine-tuning GPT-2 with LoRA and DoRA</h3>
     <p class="muted">Training an add-on 843 times smaller than the model, and getting a better result.</p>
-    <span class="more">See the results →</span>
+    <span class="more">See the results</span>
   </a>
-  <a class="card" href="projects/gan-demo.html">
-    <img class="thumb" src="assets/thumb-gan.png" alt="">
-    <span><span class="tag">Interactive</span><span class="tag">Teaching</span></span>
-    <h3>Why GANs use a different loss</h3>
-    <p class="muted">An interactive explainer you can play with right on the page.</p>
-    <span class="more">Try the demo →</span>
-  </a>
-{CS3420_HOME_CARD}</div>
+</div>
+<p><a class="btn ghost" href="projects/index.html">See all 5 projects</a></p>
 """
 
 # ---------------- Projects index ----------------
@@ -125,28 +123,28 @@ PROJECTS = """
     <span><span class="tag">Robotics startup</span><span class="tag">Summer 2026</span></span>
     <h3>Force feedback for robot teleoperation</h3>
     <p class="muted">Estimating contact force without a dedicated sensor, and running control code in a real-time system.</p>
-    <span class="more">Open →</span>
+    <span class="more">Open</span>
   </a>
   <a class="card" href="cuda-kernels.html">
     <img class="thumb" src="../assets/thumb-cuda.png" alt="">
     <span><span class="tag">CS 4787</span><span class="tag">CUDA, C++</span></span>
     <h3>GPU kernels for transformer inference</h3>
     <p class="muted">From a naive kernel to shared-memory tiling to TensorCores, benchmarked against PyTorch.</p>
-    <span class="more">Open →</span>
+    <span class="more">Open</span>
   </a>
   <a class="card" href="lora-dora.html">
     <img class="thumb" src="../assets/thumb-lora.png" alt="">
     <span><span class="tag">CS 4782</span><span class="tag">PyTorch</span></span>
     <h3>LoRA and DoRA on GPT-2, from scratch</h3>
     <p class="muted">Parameter-efficient fine-tuning without any library, compared across six configurations.</p>
-    <span class="more">Open →</span>
+    <span class="more">Open</span>
   </a>
   <a class="card" href="gan-demo.html">
     <img class="thumb" src="../assets/thumb-gan.png" alt="">
-    <span><span class="tag">Interactive</span><span class="tag">JavaScript</span></span>
+    <span><span class="tag live">Interactive</span><span class="tag">JavaScript</span></span>
     <h3>GAN loss curves demo</h3>
     <p class="muted">A six-step interactive explainer of why the non-saturating loss trains faster.</p>
-    <span class="more">Open →</span>
+    <span class="more">Open</span>
   </a>
 {CS3420_PROJ_CARD}</div>
 """
@@ -324,10 +322,24 @@ GAN = """
   Picture a student who gets almost no feedback while they're worst at a skill. The fix flips that, so feedback is strongest early on.
 </div>
 
-<div class="iframe-wrap">
+<figure class="demo" id="gan-demo" aria-label="Live interactive demo">
+  <div class="demo-bar">
+    <span class="live-dot">Live demo</span>
+    <span class="hint">Click the numbered steps, press Play, and hover over the chart.</span>
+    <a href="https://arnavtevatia.github.io/gan-loss-demo/" target="_blank" rel="noopener">Full screen ↗</a>
+  </div>
   <iframe src="https://arnavtevatia.github.io/gan-loss-demo/" title="Interactive GAN loss curves demo" loading="lazy"></iframe>
-</div>
-<p class="small muted">Having trouble with the embedded view? <a href="https://arnavtevatia.github.io/gan-loss-demo/">Open the demo full screen</a>.</p>
+  <div class="demo-cue" aria-hidden="true">
+    <i class="ring"></i>
+    <svg viewBox="0 0 24 24"><path d="M5 2.5 L5 19 L9.2 15.2 L12 21.5 L14.8 20.3 L12.1 14.1 L17.8 14.1 Z" fill="#fff" stroke="#15171a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span>Try it: it's interactive</span>
+  </div>
+</figure>
+<script>
+(function(){var d=document.getElementById("gan-demo");if(!d)return;
+function done(){d.classList.add("touched");}
+d.addEventListener("pointerenter",done,{once:true});d.addEventListener("touchstart",done,{once:true,passive:true});})();
+</script>
 
 <h2>What's mine and what isn't</h2>
 <p>The non-saturating loss is not my idea. Goodfellow et al. proposed it in the original GAN paper (2014). What I made is this demo and its explanations: the design, the visuals, the simulation and the code.</p>
@@ -392,12 +404,12 @@ CONTACT = """
   <a class="card" href="https://www.linkedin.com/in/arnav-tevatia">
     <h3>LinkedIn</h3>
     <p class="muted">The best way to reach me and see my full experience.</p>
-    <span class="more">linkedin.com/in/arnav-tevatia →</span>
+    <span class="more">linkedin.com/in/arnav-tevatia</span>
   </a>
   <a class="card" href="https://github.com/arnavtevatia">
     <h3>GitHub</h3>
     <p class="muted">Source code for every project on this site.</p>
-    <span class="more">github.com/arnavtevatia →</span>
+    <span class="more">github.com/arnavtevatia</span>
   </a>
 </div>
 
@@ -460,10 +472,9 @@ CS3420_CARD = '''  <a class="card" href="{pre}cs3420.html">
     <span><span class="tag">Embedded</span><span class="tag">Video</span></span>
     <h3>{t}</h3>
     <p class="muted">{d}</p>
-    <span class="more">Watch the demo →</span>
+    <span class="more">Watch the demo</span>
   </a>
 '''
-HOME = HOME.replace("{CS3420_HOME_CARD}", CS3420_CARD.format(pre="projects/", a="", t=CS3420_TITLE, d=CS3420_ONE_LINE))
 PROJECTS = PROJECTS.replace("{CS3420_PROJ_CARD}", CS3420_CARD.format(pre="", a="../", t=CS3420_TITLE, d=CS3420_ONE_LINE))
 page("projects/cs3420.html", "Reflex Duel", "projects", CS3420, CS3420_ONE_LINE)
 
