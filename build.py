@@ -89,7 +89,7 @@ HOME = """
 <div class="grid">
   <a class="card" href="projects/teleoperation.html">
     <img class="thumb" src="assets/thumb-teleop.png" alt="">
-    <span><span class="tag">Real robots</span><span class="tag">Internship</span></span>
+    <span><span class="tag">Real robots</span><span class="tag">Frontier Machines</span></span>
     <h3>Force feedback for robot teleoperation</h3>
     <p class="muted">Letting a human operator feel what a robot touches, without adding a force sensor.</p>
     <span class="more">Read the project</span>
@@ -122,7 +122,7 @@ PROJECTS = """
 <div class="grid">
   <a class="card" href="teleoperation.html">
     <img class="thumb" src="../assets/thumb-teleop.png" alt="">
-    <span><span class="tag">Robotics startup</span><span class="tag">Summer 2026</span></span>
+    <span><span class="tag">Frontier Machines</span><span class="tag">Summer 2026</span></span>
     <h3>Force feedback for robot teleoperation</h3>
     <p class="muted">Estimating contact force without a dedicated sensor, and running control code in a real-time system.</p>
     <span class="more">Open</span>
@@ -154,7 +154,7 @@ PROJECTS = """
 # ---------------- Teleoperation ----------------
 TELEOP = """
 <p class="crumb"><a href="index.html">Projects</a> / Teleoperation</p>
-<p class="eyebrow">Internship, robotics startup, summer 2026</p>
+<p class="eyebrow">ML Systems Engineer Intern, Frontier Machines · Summer 2026 · Rust</p>
 <h1>Force feedback for robot teleoperation</h1>
 <p class="lede">When you steer a robot hand remotely, you can't feel how hard it's squeezing. I worked on giving that sense of touch back to the operator without adding a force sensor.</p>
 
@@ -166,17 +166,26 @@ TELEOP = """
   <figcaption>The loop I worked on. Signals the robot already has stand in for a dedicated force sensor, which would add cost, weight and wiring.</figcaption>
 </figure>
 
+<table class="readout">
+  <caption>Result log · before vs. after my changes</caption>
+  <thead><tr><th>Measured</th><th>Before</th><th>After</th><th class="scale" aria-hidden="true"></th></tr></thead>
+  <tbody>
+    <tr><td>Time from closing the gripper to a stable hold</td><td>4–5 s</td><td class="win">&lt; 0.6 s</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:13%"></i></td></tr>
+    <tr><td>Force estimate error on held-out data</td><td>baseline</td><td class="win">−22%</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:78%"></i></td></tr>
+  </tbody>
+</table>
+
 <h2>What I worked on</h2>
 <ul>
-  <li>A force estimation system for teleoperation that needed no extra sensor.</li>
-  <li>Control code deployed into the robot's real-time control system.</li>
-  <li>Benchmarking vision-language-action (VLA) models on the team's tasks.</li>
+  <li>A sensorless force estimate: a physics model of the arm predicts the torque it should need, and the leftover is read as contact force.</li>
+  <li>Force-controlled grasping, deployed into production on the robot's 300 Hz real-time control system, written in Rust.</li>
+  <li>Benchmarking vision-language-action (VLA) models, including Physical Intelligence's pi0.5 and pi0.7 and NVIDIA GR00T, on live robot sessions.</li>
 </ul>
 
 <h2>Why it matters to me</h2>
 <p>It was the first time my code ran on a physical machine, where a bug shows up as a robot doing the wrong thing.</p>
 
-<p class="muted small">The company is early stage, so I'm only sharing what I'm allowed to.</p>
+<p class="small muted">The rest of what I did that summer is on my <a href="../contact.html#experience">experience</a> list.</p>
 """
 
 # ---------------- CUDA ----------------
@@ -548,7 +557,7 @@ page("projects/cs3420.html", "Reflex Duel", "projects", CS3420, CS3420_ONE_LINE)
 
 page("index.html", "Home", "home", HOME, "Arnav Tevatia, Cornell CS senior building ML systems for robotics and physical AI.")
 page("projects/index.html", "Projects", "projects", PROJECTS, "Engineering projects by Arnav Tevatia.")
-page("projects/teleoperation.html", "Teleoperation force feedback", "projects", TELEOP, "Force feedback for robot teleoperation, robotics internship.")
+page("projects/teleoperation.html", "Teleoperation force feedback", "projects", TELEOP, "Force feedback for robot teleoperation, ML systems internship at Frontier Machines.")
 page("projects/cuda-kernels.html", "GPU kernels", "projects", CUDA, "CUDA matrix multiply kernels for transformer inference.")
 page("projects/lora-dora.html", "LoRA and DoRA", "projects", LORA, "LoRA and DoRA fine-tuning on GPT-2 from scratch.")
 page("projects/gan-demo.html", "GAN loss demo", "projects", GAN, "Interactive explainer of the non-saturating GAN loss.")

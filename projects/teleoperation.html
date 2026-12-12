@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teleoperation force feedback | Arnav Tevatia</title>
-<meta name="description" content="Force feedback for robot teleoperation, robotics internship.">
+<meta name="description" content="Force feedback for robot teleoperation, ML systems internship at Frontier Machines.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
@@ -28,7 +28,7 @@
 <main id="main">
 
 <p class="crumb"><a href="index.html">Projects</a> / Teleoperation</p>
-<p class="eyebrow">Internship, robotics startup, summer 2026</p>
+<p class="eyebrow">ML Systems Engineer Intern, Frontier Machines · Summer 2026 · Rust</p>
 <h1>Force feedback for robot teleoperation</h1>
 <p class="lede">When you steer a robot hand remotely, you can't feel how hard it's squeezing. I worked on giving that sense of touch back to the operator without adding a force sensor.</p>
 
@@ -40,17 +40,26 @@
   <figcaption>The loop I worked on. Signals the robot already has stand in for a dedicated force sensor, which would add cost, weight and wiring.</figcaption>
 </figure>
 
+<table class="readout">
+  <caption>Result log · before vs. after my changes</caption>
+  <thead><tr><th>Measured</th><th>Before</th><th>After</th><th class="scale" aria-hidden="true"></th></tr></thead>
+  <tbody>
+    <tr><td>Time from closing the gripper to a stable hold</td><td>4–5 s</td><td class="win">&lt; 0.6 s</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:13%"></i></td></tr>
+    <tr><td>Force estimate error on held-out data</td><td>baseline</td><td class="win">−22%</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:78%"></i></td></tr>
+  </tbody>
+</table>
+
 <h2>What I worked on</h2>
 <ul>
-  <li>A force estimation system for teleoperation that needed no extra sensor.</li>
-  <li>Control code deployed into the robot's real-time control system.</li>
-  <li>Benchmarking vision-language-action (VLA) models on the team's tasks.</li>
+  <li>A sensorless force estimate: a physics model of the arm predicts the torque it should need, and the leftover is read as contact force.</li>
+  <li>Force-controlled grasping, deployed into production on the robot's 300 Hz real-time control system, written in Rust.</li>
+  <li>Benchmarking vision-language-action (VLA) models, including Physical Intelligence's pi0.5 and pi0.7 and NVIDIA GR00T, on live robot sessions.</li>
 </ul>
 
 <h2>Why it matters to me</h2>
 <p>It was the first time my code ran on a physical machine, where a bug shows up as a robot doing the wrong thing.</p>
 
-<p class="muted small">The company is early stage, so I'm only sharing what I'm allowed to.</p>
+<p class="small muted">The rest of what I did that summer is on my <a href="../contact.html#experience">experience</a> list.</p>
 
 </main>
 <footer class="site">
