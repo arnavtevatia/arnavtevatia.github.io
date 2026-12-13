@@ -6,8 +6,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 TABS = [
     ("Home", "index.html", "home"),
     ("Projects", "projects/index.html", "projects"),
+    ("Experience", "experience.html", "experience"),
     ("About", "about.html", "about"),
-    ("Resume & Contact", "contact.html", "contact"),
+    ("Contact", "contact.html", "contact"),
 ]
 
 
@@ -64,7 +65,6 @@ def page(path, title, active, body, desc):
 HOME = """
 <section class="hero">
   <div>
-    <p class="eyebrow">Robotics and physical AI engineer · Division I squash captain</p>
     <h1>I make models run fast and work on real machines.</h1>
     <p class="lede">I'm a Cornell CS senior focused on machine learning systems. I write GPU code, train models efficiently, and have built teleoperation software for real robots. I'm looking for a full-time role on a small robotics team.</p>
     <p class="lede">Squash and engineering run on the same loop: try, measure, adjust. <a href="about.html">See how</a>.</p>
@@ -80,12 +80,11 @@ HOME = """
       <li>Captain, Cornell Division I Men's Squash</li>
       <li>Team USA gold medalist, 2022 Pan American Junior Games</li>
     </ul>
-    <a class="hero-link" href="contact.html#experience">Full experience</a>
+    <a class="hero-link" href="experience.html">Full experience</a>
   </aside>
 </section>
 
 <h2>Featured work</h2>
-<p class="muted">Three projects that show what I do best. The rest are on the <a href="projects/index.html">projects page</a>.</p>
 <div class="grid">
   <a class="card" href="projects/teleoperation.html">
     <img class="thumb" src="assets/thumb-teleop.png" alt="">
@@ -116,7 +115,6 @@ HOME = """
 
 # ---------------- Projects index ----------------
 PROJECTS = """
-<p class="eyebrow">Projects</p>
 <h1>Work you can check</h1>
 <p class="lede">Each page shows the problem, what I built, the measured result and the code.</p>
 <div class="grid">
@@ -153,9 +151,9 @@ PROJECTS = """
 
 # ---------------- Teleoperation ----------------
 TELEOP = """
-<p class="crumb"><a href="index.html">Projects</a> / Teleoperation</p>
-<p class="eyebrow">ML Systems Engineer Intern, Frontier Machines · Summer 2026 · Rust</p>
+<p class="crumb"><a href="index.html">All projects</a></p>
 <h1>Force feedback for robot teleoperation</h1>
+<p class="meta">ML Systems Engineer Intern, Frontier Machines · Summer 2026 · Rust</p>
 <p class="lede">When you steer a robot hand remotely, you can't feel how hard it's squeezing. I worked on giving that sense of touch back to the operator without adding a force sensor.</p>
 
 <figure class="diagram">
@@ -167,7 +165,7 @@ TELEOP = """
 </figure>
 
 <table class="readout">
-  <caption>Result log · before vs. after my changes</caption>
+  <caption>Before and after my changes</caption>
   <thead><tr><th>Measured</th><th>Before</th><th>After</th><th class="scale" aria-hidden="true"></th></tr></thead>
   <tbody>
     <tr><td>Time from closing the gripper to a stable hold</td><td>4–5 s</td><td class="win">&lt; 0.6 s</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:13%"></i></td></tr>
@@ -185,18 +183,18 @@ TELEOP = """
 <h2>Why it matters to me</h2>
 <p>It was the first time my code ran on a physical machine, where a bug shows up as a robot doing the wrong thing.</p>
 
-<p class="small muted">The rest of what I did that summer is on my <a href="../contact.html#experience">experience</a> list.</p>
+<p class="small muted">The rest of what I did that summer is on my <a href="../experience.html">experience page</a>.</p>
 """
 
 # ---------------- CUDA ----------------
 CUDA = r"""
-<p class="crumb"><a href="index.html">Projects</a> / GPU kernels</p>
-<p class="eyebrow">CS 4787, Cornell · CUDA, C++, PyTorch</p>
+<p class="crumb"><a href="index.html">All projects</a></p>
 <h1>GPU kernels for transformer inference</h1>
+<p class="meta">CS 4787, Cornell · CUDA, C++, PyTorch</p>
 <p class="lede">Language models spend most of their time multiplying large matrices. I wrote that operation on a GPU four times and measured each version.</p>
 
 <table class="readout">
-  <caption>Result log · first version vs. final version</caption>
+  <caption>My first version vs. my final version</caption>
   <thead><tr><th>Measured</th><th>v1 naive</th><th>v4 final</th><th class="scale" aria-hidden="true"></th></tr></thead>
   <tbody>
     <tr><td>One 4096 × 4096 multiply</td><td>2.5 s</td><td class="win">0.05 s</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:2%"></i></td></tr>
@@ -261,13 +259,13 @@ CUDA = r"""
 
 # ---------------- LoRA ----------------
 LORA = """
-<p class="crumb"><a href="index.html">Projects</a> / LoRA and DoRA</p>
-<p class="eyebrow">CS 4782 Deep Learning, Cornell · PyTorch</p>
+<p class="crumb"><a href="index.html">All projects</a></p>
 <h1>Fine-tuning GPT-2 with LoRA and DoRA, from scratch</h1>
+<p class="meta">CS 4782 Deep Learning, Cornell · PyTorch</p>
 <p class="lede">Adapting a language model usually means retraining all 124 million of its settings. LoRA trains a tiny add-on instead. I built LoRA and its extension DoRA from scratch and compared six setups.</p>
 
 <table class="readout">
-  <caption>Result log · retraining everything vs. a LoRA add-on</caption>
+  <caption>Retraining everything vs. a LoRA add-on</caption>
   <thead><tr><th>Measured</th><th>Full fine-tune</th><th>LoRA r=4</th><th class="scale" aria-hidden="true"></th></tr></thead>
   <tbody>
     <tr><td>Settings trained</td><td>124M</td><td class="win">147K</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:.5%"></i></td></tr>
@@ -322,9 +320,9 @@ LORA = """
 
 # ---------------- GAN ----------------
 GAN = """
-<p class="crumb"><a href="index.html">Projects</a> / GAN loss demo</p>
-<p class="eyebrow">Interactive explainer · HTML, CSS, JavaScript</p>
+<p class="crumb"><a href="index.html">All projects</a></p>
 <h1>Why GANs use a different loss</h1>
+<p class="meta">Interactive explainer · HTML, CSS, JavaScript</p>
 <p class="lede">The textbook GAN loss gives the generator almost no signal early in training, when it needs help most. This demo lets you see that problem and the fix.</p>
 
 <p>Think of a student who gets almost no feedback while they're worst at a skill. The fix flips that, so feedback is strongest early on.</p>
@@ -357,7 +355,6 @@ d.addEventListener("pointerenter",done,{once:true});d.addEventListener("touchsta
 
 # ---------------- About ----------------
 ABOUT = """
-<p class="eyebrow">About</p>
 <h1>Same loop, two settings</h1>
 <p class="lede">I've captained Cornell's Division I men's squash team since my junior year. Squash and robotics reward the same habit: try something, look honestly at what happened, adjust, and repeat quickly.</p>
 
@@ -404,7 +401,6 @@ ABOUT = """
 
 # ---------------- Contact ----------------
 CONTACT = """
-<p class="eyebrow">Resume &amp; Contact</p>
 <h1>Let's talk</h1>
 <p class="lede">I'm looking for a full-time software engineering role at a robotics or physical AI company, ideally lower in the stack. I can start as early as January 2027.</p>
 
@@ -420,53 +416,98 @@ CONTACT = """
     <span class="more">github.com/arnavtevatia</span>
   </a>
 </div>
+"""
 
-<h2 id="experience">Experience</h2>
+# ---------------- Experience ----------------
+EXPERIENCE = """
+<h1>Experience</h1>
+<p class="lede">I've worked on robots, energy markets and web products, and I'm now doing research on parallel optimization. The common thread is making systems faster and finding out why they fail.</p>
+
 <ol class="xp">
   <li>
-    <div class="when"><span class="tag live">Now</span>Sep 2026 – present<br>Ithaca, NY</div>
+    <div class="when"><span class="tag live">Now</span>Sep 2026 – present<br>Ithaca, NY · part-time</div>
     <div>
       <h3>Undergraduate Researcher</h3>
-      <p class="org">Bindel Research Group, Cornell</p>
+      <p class="org">Bindel Research Group, Cornell Bowers CIS</p>
+      <p>Some optimization problems are slow because every trial is an expensive simulation. In our framework, a cheap approximate model picks which trials to run next, and those trials run across many workers at once.</p>
       <ul>
-        <li>Building a Rust framework for asynchronous parallel optimization with a small student team, extending Professor David Bindel's open-source Python framework, POAP.</li>
-        <li>Built for problems where each trial is an expensive simulation: a cheap approximate model picks which trials to run next, and those run across many workers at once.</li>
+        <li>Building a Rust framework for asynchronous parallel optimization with a small team of students.</li>
+        <li>Extending POAP (Plumbing for Optimization with Asynchronous Parallelism), Professor David Bindel's open-source Python framework, into Rust.</li>
+        <li>Studying related orchestration tools, libEnsemble and Ax, to shape the framework's interfaces and its controller and worker design.</li>
+        <li>Presenting progress at weekly group meetings with Professor Bindel and fellow researchers.</li>
       </ul>
+      <p class="stack">Rust · Python · parallel computing</p>
     </div>
   </li>
   <li>
-    <div class="when">May – Aug 2026<br>Mountain View, CA</div>
+    <div class="when">May – Aug 2026<br>Mountain View, CA · on-site</div>
     <div>
       <h3>ML Systems Engineer Intern</h3>
       <p class="org">Frontier Machines</p>
+      <p>I worked across the whole stack of a teleoperated robot fleet: the real-time control code, the video path to the operator's VR headset, the AI models driving the robots, and the hardware when it broke. <a href="projects/teleoperation.html">Read the force feedback project</a>.</p>
+      <h4>Robot control</h4>
       <ul>
-        <li>Deployed force-controlled grasping on a 300 Hz real-time Rust control stack, cutting close-to-hold time from 4–5 s to under 0.6 s.</li>
-        <li>Designed sensorless force feedback that estimates contact torque with no force/torque sensor, cutting held-out error 22%. <a href="projects/teleoperation.html">Project page</a></li>
-        <li>Built a photosensor rig to measure the VR teleoperation stack's glass-to-glass latency (76 ms median), and cut Jetson video encode latency from 19 to 7 ms.</li>
-        <li>Built a relay splitting live robot sessions 50/50 between two vision-language-action models, producing a 381-episode A/B dataset for Physical Intelligence.</li>
+        <li>Deployed force-controlled grasping into production on a 300 Hz real-time Rust control stack, cutting close-to-hold time from 4–5 s to under 0.6 s.</li>
+        <li>Designed a sensorless force-feedback system that estimates contact torque with no force/torque sensor, using a physics-informed residual over rigid-body dynamics. It cut held-out error by 22%.</li>
       </ul>
+      <h4>Latency</h4>
+      <ul>
+        <li>Built a photosensor rig to measure glass-to-glass latency of the real-time VR teleoperation stack. Five independent methods converged on a 76 ms median floor, and I traced a phantom 50 ms gap to clock drift.</li>
+        <li>Cut Jetson video encode latency from 19 ms to 7 ms with NVENC.</li>
+      </ul>
+      <h4>Models and data</h4>
+      <ul>
+        <li>Brought up JAX/XLA training and serving for Physical Intelligence's pi0.5 on a new-generation Blackwell GPU (RTX 5090, sm_120), resolving XLA/CUDA toolkit compatibility and tuning GPU memory fractions so training and serving could run at the same time.</li>
+        <li>Built a relay that split live robot sessions 50/50 between two vision-language-action models with per-episode attribution, producing a 381-episode, 82.8 GiB A/B dataset for Physical Intelligence. Benchmarked pi0.5, pi0.7 and NVIDIA GR00T.</li>
+      </ul>
+      <h4>Reliability</h4>
+      <ul>
+        <li>Root-caused gripper lockups to a corrupted motor firmware zero offset using raw CAN register dumps, and traced session-killing USB/CAN dropouts to relay EMI.</li>
+        <li>Built fleet-wide failure analytics over robot telemetry. This reframed the main failure mode from speed to grasp reliability and corrected a survivorship bias in the existing metric.</li>
+      </ul>
+      <p class="stack">Rust · JAX/XLA · CUDA · Jetson · NVENC · CAN · VR teleoperation</p>
     </div>
   </li>
   <li>
-    <div class="when">Jun – Aug 2025<br>Houston, TX</div>
+    <div class="when">Jun – Aug 2025<br>Houston, TX · on-site</div>
     <div>
       <h3>ML Engineer Intern</h3>
       <p class="org">Greenflash Infra</p>
+      <p>Battery storage makes money by buying power when it's cheap and selling when it's expensive. I built the forecasts, data pipelines and backtests behind those decisions on the Texas grid (ERCOT).</p>
       <ul>
-        <li>Built ML forecasts of solar and wind output for a 1 GW+ battery storage portfolio on the Texas grid (ERCOT), across 4 sites.</li>
-        <li>Built data pipelines processing 100K+ market intervals, plus pricing models and SQL/Pandas backtests of trading strategies.</li>
+        <li>Built ML forecast engines in Python to predict solar and wind output for a 1 GW+ battery storage portfolio, optimizing energy arbitrage across 4 Texas locations.</li>
+        <li>Designed and deployed ERCOT and NOAA API ingestion pipelines processing 100K+ market intervals for shadow dispatch and real-time strategy evaluation.</li>
+        <li>Developed probabilistic pricing models for day-ahead and real-time markets using statistical analysis and risk modeling.</li>
+        <li>Built backtesting frameworks in SQL and Pandas to compare trading strategies against the theoretical maximum revenue.</li>
+        <li>Built automated pipelines to analyze market fundamentals across ERCOT, including pricing, liquidity and product interactions.</li>
       </ul>
+      <p class="stack">Python · machine learning · SQL · Pandas · forecasting</p>
     </div>
   </li>
   <li>
-    <div class="when">May – Aug 2024<br>SF Bay Area</div>
+    <div class="when">May – Aug 2024<br>SF Bay Area · hybrid</div>
     <div>
       <h3>Full Stack Engineer Intern</h3>
       <p class="org">Sense</p>
       <ul>
-        <li>Made asynchronous data pipelines (Python, PostgreSQL, AWS) 25% faster and more stable across millions of records.</li>
-        <li>Built and evaluated an LLM response system with prompt templates and guardrails, tested on 10K+ past recruiter conversations.</li>
+        <li>Expanded asynchronous ETL pipelines using Python, PostgreSQL, AWS and Datadog APM, improving data speed and stability by 25% while processing millions of records across customer systems.</li>
+        <li>Designed performance dashboards in Grafana and implemented CI/CD testing frameworks, reducing downtime and improving monitoring visibility by 30%.</li>
+        <li>Built and evaluated an LLM-powered response generation system, designing prompt templates and guardrails to improve relevance and reduce hallucinations across 10K+ historical recruiter conversations.</li>
+        <li>Improved front-end performance through React-Redux optimization, lowering page latency for 50K+ users.</li>
       </ul>
+      <p class="stack">Python · PostgreSQL · AWS · Datadog · Grafana · React · LLMs</p>
+    </div>
+  </li>
+  <li>
+    <div class="when">Jan 2019 – Aug 2023<br>Philadelphia, PA</div>
+    <div>
+      <h3>Junior National Team Member</h3>
+      <p class="org">US Squash</p>
+      <ul>
+        <li>Selected to represent Team USA at the 2020 British Junior Open.</li>
+        <li>Selected to represent Team USA in the individual and team events of the 2022 Pan American Junior Games, and won gold.</li>
+      </ul>
+      <p>More on how squash shapes the way I work is on the <a href="about.html">About</a> page.</p>
     </div>
   </li>
 </ol>
@@ -474,6 +515,7 @@ CONTACT = """
 <h2>Education</h2>
 <p><strong>Cornell University, College of Engineering</strong>, Aug 2023 – May 2027<br>
 B.S. Computer Science (machine learning concentration) and Applied Engineering Physics</p>
+<p class="muted">Men's varsity squash captain · Founding member and e-board, Men of Color in Athletics (MOCA) · Student-Athlete Advisory Committee (SAAC)</p>
 
 <h3>Relevant coursework</h3>
 <div class="courses">
@@ -502,9 +544,9 @@ CS3420_URL = "https://www.youtube-nocookie.com/embed/EYeT3OXSJQw"
 CS3420_TITLE = "Reflex Duel"
 CS3420_ONE_LINE = "A two-player reaction game on a microcontroller: hit the matching button before the light goes out."
 CS3420 = f"""
-<p class="crumb"><a href="index.html">Projects</a> / Reflex Duel</p>
-<p class="eyebrow">CS 3420 / ECE 3140 Embedded Systems, Cornell · with Parsa Tehranipoor · C</p>
+<p class="crumb"><a href="index.html">All projects</a></p>
 <h1>Reflex Duel: a two-player reaction game</h1>
+<p class="meta">CS 3420 / ECE 3140 Embedded Systems, Cornell · with Parsa Tehranipoor · C</p>
 <p class="lede">A red or green light flashes after a random delay, and you have to hit the matching button before it goes out. Two players get the same conditions, and the higher score wins.</p>
 
 <div class="video-wrap">
@@ -562,5 +604,6 @@ page("projects/cuda-kernels.html", "GPU kernels", "projects", CUDA, "CUDA matrix
 page("projects/lora-dora.html", "LoRA and DoRA", "projects", LORA, "LoRA and DoRA fine-tuning on GPT-2 from scratch.")
 page("projects/gan-demo.html", "GAN loss demo", "projects", GAN, "Interactive explainer of the non-saturating GAN loss.")
 page("about.html", "About", "about", ABOUT, "How squash captaincy and robotics engineering connect for Arnav Tevatia.")
-page("contact.html", "Resume & Contact", "contact", CONTACT, "Contact Arnav Tevatia.")
+page("contact.html", "Contact", "contact", CONTACT, "Contact Arnav Tevatia.")
+page("experience.html", "Experience", "experience", EXPERIENCE, "Work experience, research, education and coursework of Arnav Tevatia.")
 print("built")

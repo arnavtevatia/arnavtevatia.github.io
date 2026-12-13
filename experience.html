@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience | Arnav Tevatia</title>
+<meta name="description" content="Work experience, research, education and coursework of Arnav Tevatia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="index.html">Arnav Tevatia<span>.</span></a>
+    <nav class="tabs" aria-label="Main">
+      <ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="projects/index.html">Projects</a></li>
+<li><a href="experience.html" aria-current="page">Experience</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<h1>Experience</h1>
+<p class="lede">I've worked on robots, energy markets and web products, and I'm now doing research on parallel optimization. The common thread is making systems faster and finding out why they fail.</p>
+
+<ol class="xp">
+  <li>
+    <div class="when"><span class="tag live">Now</span>Sep 2026 – present<br>Ithaca, NY · part-time</div>
+    <div>
+      <h3>Undergraduate Researcher</h3>
+      <p class="org">Bindel Research Group, Cornell Bowers CIS</p>
+      <p>Some optimization problems are slow because every trial is an expensive simulation. In our framework, a cheap approximate model picks which trials to run next, and those trials run across many workers at once.</p>
+      <ul>
+        <li>Building a Rust framework for asynchronous parallel optimization with a small team of students.</li>
+        <li>Extending POAP (Plumbing for Optimization with Asynchronous Parallelism), Professor David Bindel's open-source Python framework, into Rust.</li>
+        <li>Studying related orchestration tools, libEnsemble and Ax, to shape the framework's interfaces and its controller and worker design.</li>
+        <li>Presenting progress at weekly group meetings with Professor Bindel and fellow researchers.</li>
+      </ul>
+      <p class="stack">Rust · Python · parallel computing</p>
+    </div>
+  </li>
+  <li>
+    <div class="when">May – Aug 2026<br>Mountain View, CA · on-site</div>
+    <div>
+      <h3>ML Systems Engineer Intern</h3>
+      <p class="org">Frontier Machines</p>
+      <p>I worked across the whole stack of a teleoperated robot fleet: the real-time control code, the video path to the operator's VR headset, the AI models driving the robots, and the hardware when it broke. <a href="projects/teleoperation.html">Read the force feedback project</a>.</p>
+      <h4>Robot control</h4>
+      <ul>
+        <li>Deployed force-controlled grasping into production on a 300 Hz real-time Rust control stack, cutting close-to-hold time from 4–5 s to under 0.6 s.</li>
+        <li>Designed a sensorless force-feedback system that estimates contact torque with no force/torque sensor, using a physics-informed residual over rigid-body dynamics. It cut held-out error by 22%.</li>
+      </ul>
+      <h4>Latency</h4>
+      <ul>
+        <li>Built a photosensor rig to measure glass-to-glass latency of the real-time VR teleoperation stack. Five independent methods converged on a 76 ms median floor, and I traced a phantom 50 ms gap to clock drift.</li>
+        <li>Cut Jetson video encode latency from 19 ms to 7 ms with NVENC.</li>
+      </ul>
+      <h4>Models and data</h4>
+      <ul>
+        <li>Brought up JAX/XLA training and serving for Physical Intelligence's pi0.5 on a new-generation Blackwell GPU (RTX 5090, sm_120), resolving XLA/CUDA toolkit compatibility and tuning GPU memory fractions so training and serving could run at the same time.</li>
+        <li>Built a relay that split live robot sessions 50/50 between two vision-language-action models with per-episode attribution, producing a 381-episode, 82.8 GiB A/B dataset for Physical Intelligence. Benchmarked pi0.5, pi0.7 and NVIDIA GR00T.</li>
+      </ul>
+      <h4>Reliability</h4>
+      <ul>
+        <li>Root-caused gripper lockups to a corrupted motor firmware zero offset using raw CAN register dumps, and traced session-killing USB/CAN dropouts to relay EMI.</li>
+        <li>Built fleet-wide failure analytics over robot telemetry. This reframed the main failure mode from speed to grasp reliability and corrected a survivorship bias in the existing metric.</li>
+      </ul>
+      <p class="stack">Rust · JAX/XLA · CUDA · Jetson · NVENC · CAN · VR teleoperation</p>
+    </div>
+  </li>
+  <li>
+    <div class="when">Jun – Aug 2025<br>Houston, TX · on-site</div>
+    <div>
+      <h3>ML Engineer Intern</h3>
+      <p class="org">Greenflash Infra</p>
+      <p>Battery storage makes money by buying power when it's cheap and selling when it's expensive. I built the forecasts, data pipelines and backtests behind those decisions on the Texas grid (ERCOT).</p>
+      <ul>
+        <li>Built ML forecast engines in Python to predict solar and wind output for a 1 GW+ battery storage portfolio, optimizing energy arbitrage across 4 Texas locations.</li>
+        <li>Designed and deployed ERCOT and NOAA API ingestion pipelines processing 100K+ market intervals for shadow dispatch and real-time strategy evaluation.</li>
+        <li>Developed probabilistic pricing models for day-ahead and real-time markets using statistical analysis and risk modeling.</li>
+        <li>Built backtesting frameworks in SQL and Pandas to compare trading strategies against the theoretical maximum revenue.</li>
+        <li>Built automated pipelines to analyze market fundamentals across ERCOT, including pricing, liquidity and product interactions.</li>
+      </ul>
+      <p class="stack">Python · machine learning · SQL · Pandas · forecasting</p>
+    </div>
+  </li>
+  <li>
+    <div class="when">May – Aug 2024<br>SF Bay Area · hybrid</div>
+    <div>
+      <h3>Full Stack Engineer Intern</h3>
+      <p class="org">Sense</p>
+      <ul>
+        <li>Expanded asynchronous ETL pipelines using Python, PostgreSQL, AWS and Datadog APM, improving data speed and stability by 25% while processing millions of records across customer systems.</li>
+        <li>Designed performance dashboards in Grafana and implemented CI/CD testing frameworks, reducing downtime and improving monitoring visibility by 30%.</li>
+        <li>Built and evaluated an LLM-powered response generation system, designing prompt templates and guardrails to improve relevance and reduce hallucinations across 10K+ historical recruiter conversations.</li>
+        <li>Improved front-end performance through React-Redux optimization, lowering page latency for 50K+ users.</li>
+      </ul>
+      <p class="stack">Python · PostgreSQL · AWS · Datadog · Grafana · React · LLMs</p>
+    </div>
+  </li>
+  <li>
+    <div class="when">Jan 2019 – Aug 2023<br>Philadelphia, PA</div>
+    <div>
+      <h3>Junior National Team Member</h3>
+      <p class="org">US Squash</p>
+      <ul>
+        <li>Selected to represent Team USA at the 2020 British Junior Open.</li>
+        <li>Selected to represent Team USA in the individual and team events of the 2022 Pan American Junior Games, and won gold.</li>
+      </ul>
+      <p>More on how squash shapes the way I work is on the <a href="about.html">About</a> page.</p>
+    </div>
+  </li>
+</ol>
+
+<h2>Education</h2>
+<p><strong>Cornell University, College of Engineering</strong>, Aug 2023 – May 2027<br>
+B.S. Computer Science (machine learning concentration) and Applied Engineering Physics</p>
+<p class="muted">Men's varsity squash captain · Founding member and e-board, Men of Color in Athletics (MOCA) · Student-Athlete Advisory Committee (SAAC)</p>
+
+<h3>Relevant coursework</h3>
+<div class="courses">
+  <ul>
+    <li><code>CS 5414</code>Distributed Systems</li>
+    <li><code>CS 4414</code>Systems Programming</li>
+    <li><code>CS 4787</code><a href="projects/cuda-kernels.html">Large-Scale Machine Learning</a></li>
+    <li><code>CS 4782</code><a href="projects/lora-dora.html">Deep Learning</a></li>
+    <li><code>CS 4820</code>Algorithms</li>
+    <li><code>CS 3420</code><a href="projects/cs3420.html">Embedded Systems</a></li>
+    <li><code>CS 4320</code>Databases</li>
+    <li><code>CS 3110</code>Functional Programming</li>
+  </ul>
+  <ul>
+    <li><code>AEP 3630</code>Electronic Circuits</li>
+    <li><code>AEP 3200/4200</code>Mathematical Physics</li>
+    <li><code>AEP 3610</code>Quantum Mechanics</li>
+    <li><code>AEP 3330</code>Mechanics of Particles and Solid Bodies</li>
+  </ul>
+</div>
+<p class="small muted">Course names link to the project I built in that class.</p>
+
+</main>
+<footer class="site">
+  <div class="bar">
+    <span>Arnav Tevatia, Cornell Engineering, Class of 2027</span>
+    <span><a href="https://www.linkedin.com/in/arnav-tevatia">LinkedIn</a> · <a href="https://github.com/arnavtevatia">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
