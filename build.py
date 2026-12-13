@@ -74,7 +74,7 @@ HOME = """
   <aside class="hero-card" aria-label="Quick facts">
     <h2>At a glance</h2>
     <ul>
-      <li>B.S. Computer Science, machine learning concentration, Cornell 2027</li>
+      <li>B.S. Computer Science, Cornell 2027</li>
       <li>ML systems intern at Frontier Machines: real-time robot control and teleoperation (summer 2026)</li>
       <li>Undergraduate researcher, Bindel group: parallel optimization in Rust</li>
       <li>Captain, Cornell Division I Men's Squash</li>
@@ -514,7 +514,7 @@ EXPERIENCE = """
 
 <h2>Education</h2>
 <p><strong>Cornell University, College of Engineering</strong>, Aug 2023 – May 2027<br>
-B.S. Computer Science, machine learning concentration</p>
+B.S. Computer Science</p>
 <p class="muted">Men's varsity squash captain · Founding member and e-board, Men of Color in Athletics (MOCA) · Student-Athlete Advisory Committee (SAAC)</p>
 
 <h3>Relevant coursework</h3>
