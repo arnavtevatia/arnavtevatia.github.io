@@ -371,22 +371,11 @@ ABOUT = """
 
 <h2>The loop</h2>
 <figure class="diagram loop-svg">
-  <img src="assets/squash-loop.svg" alt="A circular four-step loop. 1, Try: in squash, run a drill with one intention; in robotics, run an experiment with one question. 2, Observe: watch where the ball lands and review the match; read the results and failure logs. 3, Adjust: change one thing in the game plan; change one variable in the next build. 4, Repeat: go again next practice with what you learned; run the next version and measure. Then back to Try.">
+  <picture>
+    <source media="(max-width: 760px)" srcset="assets/squash-loop-tall.svg">
+    <img src="assets/squash-loop.svg" alt="A circular four-step loop. 1, Try: in squash, run a drill with one intention; in robotics, run an experiment with one question. 2, Observe: watch where the ball lands and review the match; read the results and failure logs. 3, Adjust: change one thing in the game plan; change one variable in the next build. 4, Repeat: go again next practice with what you learned; run the next version and measure. Then back to Try.">
+  </picture>
 </figure>
-<ol class="loop" aria-label="Four-stage loop: Try, Observe, Adjust, Repeat">
-  <li><b>1. Try</b>
-    <p class="side"><span>Squash</span>Run a drill with one specific intention.</p>
-    <p class="side"><span>Robotics</span>Run an experiment with one clear question.</p></li>
-  <li><b>2. Observe</b>
-    <p class="side"><span>Squash</span>Watch where the ball lands and review the match.</p>
-    <p class="side"><span>Robotics</span>Read the measured result and the failure logs.</p></li>
-  <li><b>3. Adjust</b>
-    <p class="side"><span>Squash</span>Change one thing in the next game plan.</p>
-    <p class="side"><span>Robotics</span>Change one variable in the next version.</p></li>
-  <li><b>4. Repeat</b>
-    <p class="side"><span>Squash</span>Short loops, every practice.</p>
-    <p class="side"><span>Robotics</span>Short loops, every build.</p></li>
-</ol>
 
 <h2>The team I'm looking for</h2>
 <p>I work best with clear standards, direct feedback and short loops between trying something and seeing whether it worked. That's what a good squash team runs on, and it's what I want in an engineering team: small enough that everyone owns something real, and close enough to hardware that problems show up fast.</p>

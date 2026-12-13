@@ -149,14 +149,6 @@ details > :last-child{margin-bottom:1rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 @media (max-width:760px){.two{grid-template-columns:1fr}}
 
-/* loop diagram */
-.loop{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin:1rem 0;list-style:none;padding:0}
-.loop li{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:.9rem;position:relative}
-.loop li b{display:block;color:var(--accent);font-size:1.05rem;margin-bottom:.3rem}
-.loop .side{font-size:.9rem;margin:.3rem 0}
-.loop .side span{font-family:var(--mono);font-weight:600;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block}
-@media (max-width:860px){.loop{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.loop{grid-template-columns:1fr}}
 
 .crumb{font-size:.92rem;margin:0 0 1rem}
 .crumb a{color:var(--muted);text-decoration:none}
@@ -173,8 +165,7 @@ footer.site a{color:#eceae4}
 figure.diagram{padding:1rem}
 figure.diagram img{width:100%}
 .loop-svg{background:transparent;border:0;padding:0}
-@media (min-width:761px){ol.loop{display:none}}
-@media (max-width:760px){.loop-svg{display:none}}
+@media (max-width:760px){.loop-svg img{display:block;max-width:440px;margin:0 auto}}
 .video-wrap{position:relative;aspect-ratio:16/9;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:#000;margin:1.4rem 0;box-shadow:var(--shadow)}
 .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 

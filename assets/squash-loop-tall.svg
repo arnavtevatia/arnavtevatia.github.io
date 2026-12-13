@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 1002" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>Try, Observe, Adjust, Repeat: the same loop in squash and robotics</title>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b31b1b"/>
+    </marker>
+  </defs>
+  <rect width="420" height="1002" fill="#fbfaf7"/>
+  <path d="M234,211 L234,255" fill="none" stroke="#b31b1b" stroke-width="4" marker-end="url(#ah)"/>
+  <path d="M234,456 L234,500" fill="none" stroke="#b31b1b" stroke-width="4" marker-end="url(#ah)"/>
+  <path d="M234,724 L234,768" fill="none" stroke="#b31b1b" stroke-width="4" marker-end="url(#ah)"/>
+  <path d="M58,880 L42,880 Q22,880 22,860 L22,130 Q22,110 42,110 L58,110" fill="none" stroke="#b31b1b" stroke-width="4" marker-end="url(#ah)"/>
+  <g transform="translate(64,16)">
+    <rect width="340" height="189" rx="14" fill="#ffffff" stroke="#e3e0d8" stroke-width="2"/>
+    <text x="22" y="38" font-size="24" font-weight="800" fill="#b31b1b">1. Try</text>
+    <text x="22" y="69" font-size="14" font-weight="700" letter-spacing="1.2" fill="#555c66">SQUASH</text>
+    <text x="22" y="92" font-size="18" fill="#1c1f24">Run a drill with one intention.</text>
+    <text x="22" y="123" font-size="14" font-weight="700" letter-spacing="1.2" fill="#555c66">ROBOTICS</text>
+    <text x="22" y="146" font-size="18" fill="#1c1f24">Run an experiment with</text>
+    <text x="22" y="169" font-size="18" fill="#1c1f24">one question.</text>
+  </g>
+  <g transform="translate(64,261)">
+    <rect width="340" height="189" rx="14" fill="#ffffff" stroke="#e3e0d8" stroke-width="2"/>
+    <text x="22" y="38" font-size="24" font-weight="800" fill="#b31b1b">2. Observe</text>
+    <text x="22" y="69" font-size="14" font-weight="700" letter-spacing="1.2" fill="#555c66">SQUASH</text>
+    <text x="22" y="92" font-size="18" fill="#1c1f24">Watch where the ball lands and</text>
+    <text x="22" y="115" font-size="18" fill="#1c1f24">review the match.</text>
+    <text x="22" y="146" font-size="14" font-weight="700" letter-spacing="1.2" fill="#555c66">ROBOTICS</text>
+    <text x="22" y="169" font-size="18" fill="#1c1f24">Read the results and failure logs.</text>
+  </g>
+  <g transform="translate(64,506)">
+    <rect width="340" height="212" rx="14" fill="#ffffff" stroke="#e3e0d8" stroke-width="2"/>
+    <text x="22" y="38" font-size="24" font-weight="800" fill="#b31b1b">3. Adjust</text>
+    <text x="22" y="69" font-size="14" font-weight="700" letter-spacing="1.2" fill="#555c66">SQUASH</text>
+    <text x="22" y="92" font-size="18" fill="#1c1f24">Change one thing in the</text>
+    <text x="22" y="115" font-size="18" fill="#1c1f24">game plan.</text>
+    <text x="22" y="146" font-size="14" font-weight="700" letter-spacing="1.2" fill="#555c66">ROBOTICS</text>
+    <text x="22" y="169" font-size="18" fill="#1c1f24">Change one variable in the</text>
+    <text x="22" y="192" font-size="18" fill="#1c1f24">next build.</text>
+  </g>
+  <g transform="translate(64,774)">
+    <rect width="340" height="212" rx="14" fill="#ffffff" stroke="#e3e0d8" stroke-width="2"/>
+    <text x="22" y="38" font-size="24" font-weight="800" fill="#b31b1b">4. Repeat</text>
+    <text x="22" y="69" font-size="14" font-weight="700" letter-spacing="1.2" fill="#555c66">SQUASH</text>
+    <text x="22" y="92" font-size="18" fill="#1c1f24">Go again next practice with</text>
+    <text x="22" y="115" font-size="18" fill="#1c1f24">what you learned.</text>
+    <text x="22" y="146" font-size="14" font-weight="700" letter-spacing="1.2" fill="#555c66">ROBOTICS</text>
+    <text x="22" y="169" font-size="18" fill="#1c1f24">Run the next version</text>
+    <text x="22" y="192" font-size="18" fill="#1c1f24">and measure.</text>
+  </g>
+</svg>
