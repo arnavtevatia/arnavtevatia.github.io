@@ -74,7 +74,7 @@ HOME = """
   <aside class="hero-card" aria-label="Quick facts">
     <h2>At a glance</h2>
     <ul>
-      <li>B.S. Computer Science and Applied Engineering Physics, Cornell 2027</li>
+      <li>B.S. Computer Science, machine learning concentration, Cornell 2027</li>
       <li>ML systems intern at Frontier Machines: real-time robot control and teleoperation (summer 2026)</li>
       <li>Undergraduate researcher, Bindel group: parallel optimization in Rust</li>
       <li>Captain, Cornell Division I Men's Squash</li>
@@ -514,7 +514,7 @@ EXPERIENCE = """
 
 <h2>Education</h2>
 <p><strong>Cornell University, College of Engineering</strong>, Aug 2023 – May 2027<br>
-B.S. Computer Science (machine learning concentration) and Applied Engineering Physics</p>
+B.S. Computer Science, machine learning concentration</p>
 <p class="muted">Men's varsity squash captain · Founding member and e-board, Men of Color in Athletics (MOCA) · Student-Athlete Advisory Committee (SAAC)</p>
 
 <h3>Relevant coursework</h3>
@@ -524,16 +524,12 @@ B.S. Computer Science (machine learning concentration) and Applied Engineering P
     <li><code>CS 4414</code>Systems Programming</li>
     <li><code>CS 4787</code><a href="projects/cuda-kernels.html">Large-Scale Machine Learning</a></li>
     <li><code>CS 4782</code><a href="projects/lora-dora.html">Deep Learning</a></li>
+  </ul>
+  <ul>
     <li><code>CS 4820</code>Algorithms</li>
     <li><code>CS 3420</code><a href="projects/cs3420.html">Embedded Systems</a></li>
     <li><code>CS 4320</code>Databases</li>
     <li><code>CS 3110</code>Functional Programming</li>
-  </ul>
-  <ul>
-    <li><code>AEP 3630</code>Electronic Circuits</li>
-    <li><code>AEP 3200/4200</code>Mathematical Physics</li>
-    <li><code>AEP 3610</code>Quantum Mechanics</li>
-    <li><code>AEP 3330</code>Mechanics of Particles and Solid Bodies</li>
   </ul>
 </div>
 <p class="small muted">Course names link to the project I built in that class.</p>
