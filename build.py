@@ -225,7 +225,7 @@ CUDA = r"""
 
 <details>
   <summary>Technical notes: accuracy checks and what I'd do next</summary>
-  <p>I checked every kernel against a high-precision reference. Keeping the running sum in full precision (version 4) cut the error from about 1 in 70,000 to about 1 in 15 billion at essentially the same speed, the same trade-off that makes mixed-precision training work.</p>
+  <p>I checked every kernel against a high-precision reference. Version 1 was off by about 1 in 9,000 and version 3 by about 1 in 70,000. Keeping the running sum in full precision (version 4) cut that to about 1 in 15 billion at essentially the same speed as version 3, the same trade-off that makes mixed-precision training work.</p>
   <p>cuBLAS still wins at large sizes because of techniques I left out on purpose: register blocking, staging TensorCore inputs in shared memory, double buffering, avoiding bank conflicts, and autotuning per GPU. Those are my next steps, roughly in order of payoff.</p>
 </details>
 
