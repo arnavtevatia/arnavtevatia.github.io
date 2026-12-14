@@ -32,11 +32,11 @@
     <rect width="340" height="212" rx="14" fill="#ffffff" stroke="#e3e0d8" stroke-width="2"/>
     <text x="22" y="38" font-size="24" font-weight="800" fill="#b31b1b">3. Adjust</text>
     <text x="22" y="69" font-size="14" font-weight="700" letter-spacing="1.2" fill="#555c66">SQUASH</text>
-    <text x="22" y="92" font-size="18" fill="#1c1f24">Change one thing in the</text>
-    <text x="22" y="115" font-size="18" fill="#1c1f24">game plan.</text>
+    <text x="22" y="92" font-size="18" fill="#1c1f24">Change one thing, like serving</text>
+    <text x="22" y="115" font-size="18" fill="#1c1f24">a high lob.</text>
     <text x="22" y="146" font-size="14" font-weight="700" letter-spacing="1.2" fill="#555c66">ROBOTICS</text>
-    <text x="22" y="169" font-size="18" fill="#1c1f24">Change one variable in the</text>
-    <text x="22" y="192" font-size="18" fill="#1c1f24">next build.</text>
+    <text x="22" y="169" font-size="18" fill="#1c1f24">Change one variable, like how</text>
+    <text x="22" y="192" font-size="18" fill="#1c1f24">hard the gripper closes.</text>
   </g>
   <g transform="translate(64,774)">
     <rect width="340" height="212" rx="14" fill="#ffffff" stroke="#e3e0d8" stroke-width="2"/>

@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 688" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
   <title>Try, Observe, Adjust, Repeat: the same loop in squash and robotics</title>
   <defs>
     <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" fill="#b31b1b"/>
     </marker>
   </defs>
-  <rect width="960" height="660" fill="#fbfaf7"/>
+  <rect width="960" height="688" fill="#fbfaf7"/>
 
   <!-- arrows between cards -->
   <path d="M640,95 Q795,95 795,238" fill="none" stroke="#b31b1b" stroke-width="4" marker-end="url(#ah)"/>
@@ -39,12 +39,14 @@
   </g>
   <!-- 3 Adjust (bottom) -->
   <g transform="translate(325,490)">
-    <rect width="310" height="150" rx="14" fill="#ffffff" stroke="#e3e0d8" stroke-width="2"/>
+    <rect width="310" height="178" rx="14" fill="#ffffff" stroke="#e3e0d8" stroke-width="2"/>
     <text x="20" y="36" font-size="22" font-weight="800" fill="#b31b1b">3. Adjust</text>
     <text x="20" y="66" font-size="12" font-weight="700" letter-spacing="1.2" fill="#555c66">SQUASH</text>
-    <text x="20" y="86" font-size="15" fill="#1c1f24">Change one thing in the game plan.</text>
-    <text x="20" y="112" font-size="12" font-weight="700" letter-spacing="1.2" fill="#555c66">ROBOTICS</text>
-    <text x="20" y="132" font-size="15" fill="#1c1f24">Change one variable in the next build.</text>
+    <text x="20" y="86" font-size="15" fill="#1c1f24">Change one thing, like serving</text>
+    <text x="20" y="104" font-size="15" fill="#1c1f24">a high lob.</text>
+    <text x="20" y="128" font-size="12" font-weight="700" letter-spacing="1.2" fill="#555c66">ROBOTICS</text>
+    <text x="20" y="148" font-size="15" fill="#1c1f24">Change one variable, like how hard</text>
+    <text x="20" y="166" font-size="15" fill="#1c1f24">the gripper closes.</text>
   </g>
   <!-- 4 Repeat (left) -->
   <g transform="translate(10,250)">

@@ -96,9 +96,9 @@ HOME = """
   <a class="card" href="projects/cuda-kernels.html">
     <img class="thumb" src="assets/thumb-cuda.png" alt="">
     <span><span class="tag">Speed</span><span class="tag">GPU code</span></span>
-    <div class="stat">2.5 s → 0.05 s</div>
+    <div class="stat">2.5 s → 0.06 s</div>
     <h3>GPU kernels for transformer inference</h3>
-    <p class="muted">The same math, rewritten four times until it ran 50 to 130 times faster.</p>
+    <p class="muted">The same math, rewritten four times until it ran 40 to 130 times faster.</p>
     <span class="more">See the results</span>
   </a>
   <a class="card" href="projects/lora-dora.html">
@@ -197,9 +197,9 @@ CUDA = r"""
   <caption>My first version vs. my final version</caption>
   <thead><tr><th>Measured</th><th>v1 naive</th><th>v4 final</th><th class="scale">Comparison</th></tr></thead>
   <tbody>
-    <tr><td>One 4096 × 4096 multiply</td><td>2.5 s</td><td class="win">0.05 s</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:2%"></i></td></tr>
-    <tr><td>Speedup</td><td>1×</td><td class="win">50–130×</td><td class="scale note">depends on matrix size</td></tr>
-    <tr><td>Rounding error</td><td>1 in 70K</td><td class="win">1 in 15B</td><td class="scale note">at the same speed</td></tr>
+    <tr><td>One 4096 × 4096 multiply</td><td>2.5 s</td><td class="win">0.06 s</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:2%"></i></td></tr>
+    <tr><td>Speedup</td><td>1×</td><td class="win">40–130×</td><td class="scale note">depends on matrix size</td></tr>
+    <tr><td>Rounding error</td><td>1 in 9K</td><td class="win">1 in 15B</td><td class="scale note">vs. a high-precision reference</td></tr>
   </tbody>
 </table>
 <p>Faster multiplies mean faster model answers and fewer GPUs to pay for. On a robot, they decide whether the model can react in time.</p>
@@ -373,7 +373,7 @@ ABOUT = """
 <figure class="diagram loop-svg">
   <picture>
     <source media="(max-width: 760px)" srcset="assets/squash-loop-tall.svg">
-    <img src="assets/squash-loop.svg" alt="A circular four-step loop. 1, Try: in squash, run a drill with one intention; in robotics, run an experiment with one question. 2, Observe: watch where the ball lands and review the match; read the results and failure logs. 3, Adjust: change one thing in the game plan; change one variable in the next build. 4, Repeat: go again next practice with what you learned; run the next version and measure. Then back to Try.">
+    <img src="assets/squash-loop.svg" alt="A circular four-step loop. 1, Try: in squash, run a drill with one intention; in robotics, run an experiment with one question. 2, Observe: watch where the ball lands and review the match; read the results and failure logs. 3, Adjust: change one thing, like serving a high lob; change one variable, like how hard the gripper closes. 4, Repeat: go again next practice with what you learned; run the next version and measure. Then back to Try.">
   </picture>
 </figure>
 
