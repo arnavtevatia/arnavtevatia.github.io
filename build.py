@@ -166,10 +166,10 @@ TELEOP = """
 
 <table class="readout">
   <caption>Before and after my changes</caption>
-  <thead><tr><th>Measured</th><th>Before</th><th>After</th><th class="scale" aria-hidden="true"></th></tr></thead>
+  <thead><tr><th>Measured</th><th>Before</th><th>After</th><th class="scale">Comparison</th></tr></thead>
   <tbody>
     <tr><td>Time from closing the gripper to a stable hold</td><td>4–5 s</td><td class="win">&lt; 0.6 s</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:13%"></i></td></tr>
-    <tr><td>Force estimate error on held-out data</td><td>baseline</td><td class="win">−22%</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:78%"></i></td></tr>
+    <tr><td>Force estimate error on held-out data</td><td class="words">Original estimate</td><td class="win">−22%</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:78%"></i></td></tr>
   </tbody>
 </table>
 
@@ -195,7 +195,7 @@ CUDA = r"""
 
 <table class="readout">
   <caption>My first version vs. my final version</caption>
-  <thead><tr><th>Measured</th><th>v1 naive</th><th>v4 final</th><th class="scale" aria-hidden="true"></th></tr></thead>
+  <thead><tr><th>Measured</th><th>v1 naive</th><th>v4 final</th><th class="scale">Comparison</th></tr></thead>
   <tbody>
     <tr><td>One 4096 × 4096 multiply</td><td>2.5 s</td><td class="win">0.05 s</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:2%"></i></td></tr>
     <tr><td>Speedup</td><td>1×</td><td class="win">50–130×</td><td class="scale note">depends on matrix size</td></tr>
@@ -266,7 +266,7 @@ LORA = """
 
 <table class="readout">
   <caption>Retraining everything vs. a LoRA add-on</caption>
-  <thead><tr><th>Measured</th><th>Full fine-tune</th><th>LoRA r=4</th><th class="scale" aria-hidden="true"></th></tr></thead>
+  <thead><tr><th>Measured</th><th>Full fine-tune</th><th>LoRA r=4</th><th class="scale">Comparison</th></tr></thead>
   <tbody>
     <tr><td>Settings trained</td><td>124M</td><td class="win">147K</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:.5%"></i></td></tr>
     <tr><td>Perplexity (lower is better)</td><td>32.13</td><td class="win">25.65</td><td class="scale" aria-hidden="true"><i style="width:100%"></i><i class="w" style="width:80%"></i></td></tr>
