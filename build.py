@@ -90,9 +90,9 @@ HOME = """
     <img class="thumb" src="assets/thumb-insertion.jpg" alt="">
     <span><span class="tag">Robotics</span><span class="tag">Simulation</span></span>
     <div class="stat">67% → 96%</div>
-    <h3>Inserting a pin by feel, with no force sensor</h3>
+    <h3>Force sensing without a force sensor</h3>
     <p class="muted">Pins a simulated robot arm seats safely once it can feel force. That matches a perfect sensor.</p>
-    <span class="more">Watch it work</span>
+    <span class="more">See the simulation</span>
   </a>
   <a class="card" href="projects/cuda-kernels.html">
     <img class="thumb" src="assets/thumb-cuda.png" alt="">
@@ -100,7 +100,7 @@ HOME = """
     <div class="stat">2.5 s → 0.06 s</div>
     <h3>GPU kernels for transformer inference</h3>
     <p class="muted">The same math, rewritten four times until it ran 40 to 130 times faster.</p>
-    <span class="more">See the results</span>
+    <span class="more">See the speedup</span>
   </a>
   <a class="card" href="projects/lora-dora.html">
     <img class="thumb" src="assets/thumb-lora.png" alt="">
@@ -108,10 +108,10 @@ HOME = """
     <div class="stat">843× fewer</div>
     <h3>Fine-tuning GPT-2 with LoRA and DoRA</h3>
     <p class="muted">Training an add-on 843 times smaller than the model, and getting a better result.</p>
-    <span class="more">See the results</span>
+    <span class="more">Compare the setups</span>
   </a>
 </div>
-<p><a class="btn ghost" href="projects/index.html">See all 6 projects</a></p>
+<p><a class="btn ghost" href="projects/index.html">See all 5 projects</a></p>
 """
 
 # ---------------- Projects index ----------------
@@ -122,37 +122,30 @@ PROJECTS = """
   <a class="card" href="force-estimation.html">
     <img class="thumb" src="../assets/thumb-insertion.jpg" alt="">
     <span><span class="tag">Simulation</span><span class="tag">Python, MuJoCo</span></span>
-    <h3>Inserting a pin by feel, with no force sensor</h3>
+    <h3>Force sensing without a force sensor</h3>
     <p class="muted">Estimating contact force from a robot arm's own motors, then using it to seat pins in a socket.</p>
-    <span class="more">Open</span>
-  </a>
-  <a class="card" href="teleoperation.html">
-    <img class="thumb" src="../assets/thumb-teleop.png" alt="">
-    <span><span class="tag">Frontier Machines</span><span class="tag">Summer 2026</span></span>
-    <h3>Force feedback for robot teleoperation</h3>
-    <p class="muted">Estimating contact force without a dedicated sensor, and running control code in a real-time system.</p>
-    <span class="more">Open</span>
+    <span class="more">See the simulation</span>
   </a>
   <a class="card" href="cuda-kernels.html">
     <img class="thumb" src="../assets/thumb-cuda.png" alt="">
     <span><span class="tag">CS 4787</span><span class="tag">CUDA, C++</span></span>
     <h3>GPU kernels for transformer inference</h3>
     <p class="muted">From a naive kernel to shared-memory tiling to TensorCores, benchmarked against PyTorch.</p>
-    <span class="more">Open</span>
+    <span class="more">See the speedup</span>
   </a>
   <a class="card" href="lora-dora.html">
     <img class="thumb" src="../assets/thumb-lora.png" alt="">
     <span><span class="tag">CS 4782</span><span class="tag">PyTorch</span></span>
     <h3>LoRA and DoRA on GPT-2, from scratch</h3>
     <p class="muted">Parameter-efficient fine-tuning without any library, compared across six configurations.</p>
-    <span class="more">Open</span>
+    <span class="more">Compare the setups</span>
   </a>
   <a class="card" href="gan-demo.html">
     <img class="thumb" src="../assets/thumb-gan.png" alt="">
     <span><span class="tag live">Interactive</span><span class="tag">JavaScript</span></span>
     <h3>GAN loss curves demo</h3>
     <p class="muted">A six-step interactive explainer of why the non-saturating loss trains faster.</p>
-    <span class="more">Open</span>
+    <span class="more">Try it yourself</span>
   </a>
 {CS3420_PROJ_CARD}</div>
 """
@@ -160,7 +153,7 @@ PROJECTS = """
 # ---------------- Force estimation ----------------
 FORCE = """
 <p class="crumb"><a href="index.html">All projects</a></p>
-<h1>Inserting a pin by feel, with no force sensor</h1>
+<h1>Force sensing without a force sensor</h1>
 <p class="meta">Solo project, in simulation · Fall 2026 · Python, MuJoCo, scikit-learn, PyTorch</p>
 <p class="lede">With no camera, a robot arm has to feel its way into a socket. Force sensors are the usual answer, but they cost money and break. I tested whether a simulated arm could do it using only its own motor torques and joint positions.</p>
 
@@ -220,12 +213,12 @@ FORCE = """
   <p>I tried two corrections that might transfer. Retraining the network on insertions reached 98% on familiar arms, which is within noise of 96%, but on arms unlike its training data it caused 10 overloads in 200 trials that a perfect sensor avoided. Calibrating each arm from 4 seconds of free motion needs no contact labels, because the true contact force there is zero. It removed 30–60% of the model error, and on those unfamiliar arms it had 2–3 failures that the perfect sensor didn't.</p>
 </details>
 
-<p class="small muted">Code, data and full results: <a href="https://github.com/arnavtevatia/sensorless-force-estimation">github.com/arnavtevatia/sensorless-force-estimation</a>. This is separate from my <a href="teleoperation.html">force feedback work at Frontier Machines</a>: it uses only public tools and simulated data, with no company code.</p>
+<p class="small muted">Code, data and full results: <a href="https://github.com/arnavtevatia/sensorless-force-estimation">github.com/arnavtevatia/sensorless-force-estimation</a>. I built it separately from my internship, using only public tools and simulated data.</p>
 """
 
 # ---------------- Teleoperation ----------------
 TELEOP = """
-<p class="crumb"><a href="index.html">All projects</a></p>
+<p class="crumb"><a href="../experience.html">Experience</a></p>
 <h1>Force feedback for robot teleoperation</h1>
 <p class="meta">ML Systems Engineer Intern, Frontier Machines · Summer 2026 · Rust</p>
 <p class="lede">When you steer a robot hand remotely, you can't feel how hard it's squeezing. I worked on giving that sense of touch back to the operator without adding a force sensor.</p>
@@ -257,7 +250,7 @@ TELEOP = """
 <h2>Why it matters to me</h2>
 <p>It was the first time my code ran on a physical machine, where a bug shows up as a robot doing the wrong thing.</p>
 
-<p class="small muted">The rest of what I did that summer is on my <a href="../experience.html">experience page</a>. For a project on the same idea with public code, see <a href="force-estimation.html">inserting a pin by feel</a>.</p>
+<p class="small muted">The rest of what I did that summer is on my <a href="../experience.html">experience page</a>. For a project on the same idea with public code, see <a href="force-estimation.html">force sensing without a force sensor</a>.</p>
 """
 
 # ---------------- CUDA ----------------
@@ -507,7 +500,7 @@ EXPERIENCE = """
     <div>
       <h3>ML Systems Engineer Intern</h3>
       <p class="org">Frontier Machines</p>
-      <p>I worked across the whole stack of a teleoperated robot fleet: the real-time control code, the video path to the operator's VR headset, the AI models driving the robots, and the hardware when it broke. <a href="projects/teleoperation.html">Read the force feedback project</a>.</p>
+      <p>I worked across the whole stack of a teleoperated robot fleet: the real-time control code, the video path to the operator's VR headset, the AI models driving the robots, and the hardware when it broke. <a href="projects/teleoperation.html">See how the force feedback works</a>.</p>
       <h4>Robot control</h4>
       <ul>
         <li>Deployed force-controlled grasping into production on a 300 Hz real-time Rust control stack, cutting close-to-hold time from 4–5 s to under 0.6 s.</li>
@@ -663,7 +656,7 @@ page("projects/cs3420.html", "Reflex Duel", "projects", CS3420, CS3420_ONE_LINE)
 page("index.html", "Home", "home", HOME, "Arnav Tevatia, Cornell CS senior building ML systems for robotics and physical AI.")
 page("projects/index.html", "Projects", "projects", PROJECTS, "Engineering projects by Arnav Tevatia.")
 page("projects/force-estimation.html", "Sensorless force estimation", "projects", FORCE, "A simulated robot arm that inserts a pin with no force sensor, by Arnav Tevatia.")
-page("projects/teleoperation.html", "Teleoperation force feedback", "projects", TELEOP, "Force feedback for robot teleoperation, ML systems internship at Frontier Machines.")
+page("projects/teleoperation.html", "Teleoperation force feedback", "experience", TELEOP, "Force feedback for robot teleoperation, ML systems internship at Frontier Machines.")
 page("projects/cuda-kernels.html", "GPU kernels", "projects", CUDA, "CUDA matrix multiply kernels for transformer inference.")
 page("projects/lora-dora.html", "LoRA and DoRA", "projects", LORA, "LoRA and DoRA fine-tuning on GPT-2 from scratch.")
 page("projects/gan-demo.html", "GAN loss demo", "projects", GAN, "Interactive explainer of the non-saturating GAN loss.")

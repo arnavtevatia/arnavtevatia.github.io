@@ -29,7 +29,7 @@
 <main id="main">
 
 <p class="crumb"><a href="index.html">All projects</a></p>
-<h1>Inserting a pin by feel, with no force sensor</h1>
+<h1>Force sensing without a force sensor</h1>
 <p class="meta">Solo project, in simulation · Fall 2026 · Python, MuJoCo, scikit-learn, PyTorch</p>
 <p class="lede">With no camera, a robot arm has to feel its way into a socket. Force sensors are the usual answer, but they cost money and break. I tested whether a simulated arm could do it using only its own motor torques and joint positions.</p>
 
@@ -89,7 +89,7 @@
   <p>I tried two corrections that might transfer. Retraining the network on insertions reached 98% on familiar arms, which is within noise of 96%, but on arms unlike its training data it caused 10 overloads in 200 trials that a perfect sensor avoided. Calibrating each arm from 4 seconds of free motion needs no contact labels, because the true contact force there is zero. It removed 30–60% of the model error, and on those unfamiliar arms it had 2–3 failures that the perfect sensor didn't.</p>
 </details>
 
-<p class="small muted">Code, data and full results: <a href="https://github.com/arnavtevatia/sensorless-force-estimation">github.com/arnavtevatia/sensorless-force-estimation</a>. This is separate from my <a href="teleoperation.html">force feedback work at Frontier Machines</a>: it uses only public tools and simulated data, with no company code.</p>
+<p class="small muted">Code, data and full results: <a href="https://github.com/arnavtevatia/sensorless-force-estimation">github.com/arnavtevatia/sensorless-force-estimation</a>. I built it separately from my internship, using only public tools and simulated data.</p>
 
 </main>
 <footer class="site">
