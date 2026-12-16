@@ -43,25 +43,19 @@
 </table>
 <p>Perplexity measures how surprised a model is by new text. An add-on 843 times smaller than the model beat retraining all of it, so each new task is cheaper to train and store. My DoRA extension did slightly better still, reaching 25.22 at r=8.</p>
 
-<figure>
-  <img src="../assets/lora-perplexity.png" alt="Bar chart of validation perplexity, lower is better. Frozen GPT-2 36.08, full fine-tune 32.13, LoRA r=4 25.65, LoRA r=8 25.26, DoRA r=4 25.50, DoRA r=8 25.22.">
-  <figcaption>Validation perplexity on WikiText-2 for all six configurations.</figcaption>
-</figure>
-
-<div class="table-wrap">
-<table>
-  <caption>Results</caption>
-  <thead><tr><th>Configuration</th><th>Trainable parameters</th><th>Perplexity</th><th>Peak GPU memory</th></tr></thead>
+<table class="strip">
+  <caption>Perplexity for all six setups on WikiText-2 (lower is better)</caption>
+  <thead><tr><th>Setup</th><th class="axis"><span class="sr">Perplexity</span><i style="left:0.0%" aria-hidden="true">24</i><i style="left:28.6%" aria-hidden="true">28</i><i style="left:57.1%" aria-hidden="true">32</i><i style="left:85.7%" aria-hidden="true">36</i></th><th>Settings trained</th><th>Peak memory, MB</th></tr></thead>
   <tbody>
-    <tr><td>Frozen GPT-2</td><td>0</td><td>36.08</td><td>N/A</td></tr>
-    <tr><td>Full fine-tune</td><td>124,440K</td><td>32.13</td><td>5,753 MB</td></tr>
-    <tr class="hl"><td>LoRA r=4</td><td>147K</td><td>25.65</td><td>4,118 MB</td></tr>
-    <tr><td>LoRA r=8</td><td>295K</td><td>25.26</td><td>4,120 MB</td></tr>
-    <tr><td>DoRA r=4</td><td>166K</td><td>25.50</td><td>4,227 MB</td></tr>
-    <tr class="hl"><td>DoRA r=8</td><td>313K</td><td>25.22</td><td>4,228 MB</td></tr>
+    <tr><td>Frozen GPT&#8209;2<small>no training</small></td><td class="plot"><b style="left:86.3%">36.08</b></td><td>0</td><td>–</td></tr>
+    <tr><td>Full fine&#8209;tune<small>retrain everything</small></td><td class="plot"><b style="left:58.1%">32.13</b></td><td>124,440K</td><td>5,753</td></tr>
+    <tr class="w"><td>LoRA r=4<small>smallest add-on</small></td><td class="plot"><b style="left:11.8%">25.65</b></td><td>147K</td><td>4,118</td></tr>
+    <tr class="w"><td>LoRA r=8</td><td class="plot"><b style="left:9.0%">25.26</b></td><td>295K</td><td>4,120</td></tr>
+    <tr class="w"><td>DoRA r=4</td><td class="plot"><b style="left:10.7%">25.50</b></td><td>166K</td><td>4,227</td></tr>
+    <tr class="w"><td>DoRA r=8<small>best score</small></td><td class="plot"><b style="left:8.7%">25.22</b></td><td>313K</td><td>4,228</td></tr>
   </tbody>
 </table>
-</div>
+<p class="small muted">The dashed line marks full fine-tuning. Every add-on lands well to the left of it, while training under 0.3% as many settings.</p>
 
 <h2>The surprise</h2>
 <p>I expected LoRA to match full fine-tuning, not beat it. The curves show why: full fine-tuning starts memorizing the small training set after one epoch, while the small add-on can't, so it generalizes better.</p>

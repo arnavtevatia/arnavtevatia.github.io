@@ -93,7 +93,7 @@ a.card:hover .more::after{transform:translateX(5px)}
 /* result log: before/after measurements read like a lab notebook entry */
 table.readout{width:100%;border-collapse:collapse;margin:1.8rem 0 1rem;background:transparent;font-size:.95rem;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
 .readout caption{caption-side:top;text-align:left;font-size:.92rem;font-weight:600;color:var(--ink);padding:0 0 .5rem}
-.readout th{background:transparent;color:var(--muted);font-family:var(--mono);font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--ink);padding:.5rem .6rem}
+.readout th{text-align:left;color:var(--muted);font-family:var(--mono);font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--ink);padding:.5rem .6rem}
 .readout td{border-bottom:1px dashed var(--line);padding:.75rem .6rem;vertical-align:middle}
 .readout tr:last-child td{border-bottom:0}
 .readout td:nth-child(2),.readout td:nth-child(3){font-family:var(--mono);font-size:1.05rem;white-space:nowrap;letter-spacing:-.02em}
@@ -138,12 +138,54 @@ dl.specs dd{margin:.15rem 0 0;font-weight:600}
 figure{margin:1.4rem 0;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:1rem}
 figcaption{font-size:.88rem;color:var(--muted);margin-top:.7rem;padding-top:.6rem;border-top:1px dashed var(--line)}
 
-table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.95rem;margin:1rem 0}
-caption{text-align:left;font-weight:600;padding:.4rem 0}
-th,td{border-bottom:1px solid var(--line);padding:.55rem .7rem;text-align:left}
-th{background:var(--soft);font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
-tr.hl td{background:#fbeaea;font-weight:600}
-.table-wrap{overflow-x:auto}
+/* GPU page: each version drawn as how its threads reach memory */
+.steps,.strip{width:100%;border-collapse:collapse;text-align:left;margin:1.2rem 0 .7rem;font-size:.95rem}
+.steps thead th,.strip thead th{font-size:.85rem;font-weight:400;color:var(--muted);padding:0 1.2rem .5rem 0;border-bottom:2px solid var(--ink);vertical-align:bottom}
+.steps tbody th,.steps td{padding:1.1rem 1.4rem 1.1rem 0;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.45}
+.steps tbody th{width:13rem;font-weight:600}
+.steps svg{display:block;width:176px;height:60px;margin-top:.5rem}
+.steps svg rect,.steps svg circle{fill:var(--surface);stroke:var(--ink);stroke-width:1.2}
+.steps svg .fill{fill:var(--ink)}
+.steps svg .hot{fill:var(--accent);stroke:var(--accent)}
+.steps svg path{fill:none;stroke:var(--muted);stroke-width:.7}
+.steps svg .go{stroke:var(--ink);stroke-width:1.5}
+.steps svg .pin{stroke:var(--ink);stroke-width:2}
+.steps .plain{color:var(--muted)}
+.steps .time{width:10.5rem;padding-right:0;font-size:.88rem}
+.steps .time b{display:block;font-family:var(--mono);font-size:1.35rem;font-weight:600;line-height:1.2;margin-bottom:.25rem;letter-spacing:-.03em}
+@media (max-width:760px){
+  .steps,.steps tbody,.steps tr,.steps tbody th,.steps td{display:block;width:auto}
+  .steps thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .steps tbody{border-top:2px solid var(--ink)}
+  .steps tr{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+  .steps tbody th,.steps td{border:0;padding:0 0 .5rem}
+  .steps .time{width:auto}
+}
+/* LoRA page: the results table is also the chart */
+.strip caption{text-align:left;font-weight:600;padding:0 0 .9rem}
+.strip td{padding:.6rem 1.2rem .6rem 0;height:3.3rem;line-height:1.25;border-bottom:1px solid var(--line)}
+.strip td:first-child{font-weight:600;width:10.5rem}
+.strip td small{display:block;font-weight:400;font-size:.82rem;color:var(--muted)}
+.strip th:nth-child(n+3),.strip td:nth-child(n+3){text-align:right;padding-right:0;padding-left:1.4rem;white-space:nowrap}
+.strip td:nth-child(n+3){font-family:var(--mono);font-size:.9rem;width:9rem}
+.strip .axis{position:relative;height:1.6rem}
+.strip .axis i{position:absolute;bottom:.45rem;transform:translateX(-50%);font-style:normal;font-weight:400;font-family:var(--mono);font-size:.78rem}
+.strip td.plot{position:relative;padding:0;background:repeating-linear-gradient(var(--muted) 0 3px,transparent 3px 7px) 58.1% 0/1px 100% no-repeat}
+.strip .plot b{position:absolute;top:50%;transform:translateY(-50%);margin-left:-7px;font-family:var(--mono);font-size:.95rem;font-weight:600;display:flex;align-items:center;gap:.5rem}
+.strip .plot b::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--ink);flex:none;box-shadow:0 0 0 3px var(--bg)}
+.strip .w .plot b{color:var(--accent)}
+.strip .w .plot b::before{background:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:600px){
+  .strip{font-size:.84rem}
+  .strip td:first-child{width:6.2rem;padding-right:.4rem;white-space:nowrap}
+  .strip td small{display:none}
+  .strip th:nth-child(n+3),.strip td:nth-child(n+3){padding-left:.5rem;white-space:normal}
+  .strip td:nth-child(n+3){font-size:.74rem;width:4.4rem}
+  .strip thead th{font-size:.74rem}
+  .strip .plot b{font-size:.76rem;gap:.3rem}
+  .strip .plot b::before{width:11px;height:11px}
+}
 
 pre{background:var(--code);color:#e8e6e3;padding:1rem 1.1rem;border-radius:3px;overflow-x:auto;font-size:.85rem;line-height:1.5}
 code{font-family:var(--mono)}

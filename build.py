@@ -289,18 +289,16 @@ CUDA = r"""
 </figure>
 
 <h2>Four versions, one idea each</h2>
-<div class="table-wrap">
-<table>
-  <caption>Kernel designs</caption>
-  <thead><tr><th>Version</th><th>Idea</th><th>Plain language</th></tr></thead>
-  <tbody>
-    <tr><td>1. Naive</td><td>One thread per output value, reading straight from global memory</td><td>Every worker walks to the warehouse for every single item.</td></tr>
-    <tr><td>2. Tiled</td><td>Blocks of 256 threads share 16×16 tiles in fast on-chip memory</td><td>A team brings a box back to their desk once, then reuses it 16 times.</td></tr>
-    <tr><td>3. TensorCore</td><td>WMMA instructions run the multiply on dedicated matrix hardware</td><td>Hand the job to a machine built for exactly this task.</td></tr>
-    <tr><td>4. Mixed precision</td><td>Half-precision inputs, full-precision running sums</td><td>Same speed, but keep the running total exact so rounding errors don't pile up.</td></tr>
+<table class="steps" role="table" aria-label="The four kernel versions">
+  <thead role="rowgroup"><tr role="row"><th role="columnheader">Version</th><th role="columnheader">How it works</th><th role="columnheader">In plain language</th><th role="columnheader">Time</th></tr></thead>
+  <tbody role="rowgroup">
+    <tr role="row"><th scope="row" role="rowheader"><span>1. Naive</span><svg viewBox="5 0 176 60" role="img" aria-label="Every thread fetches every value from far-away memory itself"><rect x="6" y="6" width="9" height="9"/><circle cx="139" cy="10.5" r="4.5" class="fill"/><rect x="6" y="19" width="9" height="9"/><circle cx="139" cy="23.5" r="4.5" class="fill"/><rect x="6" y="32" width="9" height="9"/><circle cx="139" cy="36.5" r="4.5" class="fill"/><rect x="6" y="45" width="9" height="9"/><circle cx="139" cy="49.5" r="4.5" class="fill"/><path d="M15 10.5L134 10.5"/><path d="M15 10.5L134 23.5"/><path d="M15 10.5L134 36.5"/><path d="M15 10.5L134 49.5"/><path d="M15 23.5L134 10.5"/><path d="M15 23.5L134 23.5"/><path d="M15 23.5L134 36.5"/><path d="M15 23.5L134 49.5"/><path d="M15 36.5L134 10.5"/><path d="M15 36.5L134 23.5"/><path d="M15 36.5L134 36.5"/><path d="M15 36.5L134 49.5"/><path d="M15 49.5L134 10.5"/><path d="M15 49.5L134 23.5"/><path d="M15 49.5L134 36.5"/><path d="M15 49.5L134 49.5"/></svg></th><td role="cell">One thread per output value, reading straight from global memory</td><td role="cell" class="plain">Every worker walks to the warehouse for every single item.</td><td role="cell" class="time"><b>2.5 s</b>starting point</td></tr>
+    <tr role="row"><th scope="row" role="rowheader"><span>2. Tiled</span><svg viewBox="5 0 176 60" role="img" aria-label="One tile is copied next to the threads, which then share it"><rect x="6" y="9" width="9" height="9"/><rect x="17" y="9" width="9" height="9"/><rect x="28" y="9" width="9" height="9"/><rect x="39" y="9" width="9" height="9"/><rect x="6" y="20" width="9" height="9"/><rect x="17" y="20" width="9" height="9"/><rect x="28" y="20" width="9" height="9"/><rect x="39" y="20" width="9" height="9"/><rect x="6" y="31" width="9" height="9"/><rect x="17" y="31" width="9" height="9"/><rect x="28" y="31" width="9" height="9"/><rect x="39" y="31" width="9" height="9"/><rect x="6" y="42" width="9" height="9"/><rect x="17" y="42" width="9" height="9"/><rect x="28" y="42" width="9" height="9"/><rect x="39" y="42" width="9" height="9"/><rect x="6" y="9" width="9" height="9" class="hot"/><rect x="17" y="9" width="9" height="9" class="hot"/><rect x="6" y="20" width="9" height="9" class="hot"/><rect x="17" y="20" width="9" height="9" class="hot"/><path class="go" d="M54 30H82M77 25l5 5-5 5"/><rect x="92" y="20" width="9" height="9" class="hot"/><rect x="103" y="20" width="9" height="9" class="hot"/><rect x="92" y="31" width="9" height="9" class="hot"/><rect x="103" y="31" width="9" height="9" class="hot"/><path d="M113 30L134 24"/><path d="M113 30L134 37"/><path d="M113 30L147 24"/><path d="M113 30L147 37"/><circle cx="139" cy="24" r="4.5" class="fill"/><circle cx="139" cy="37" r="4.5" class="fill"/><circle cx="152" cy="24" r="4.5" class="fill"/><circle cx="152" cy="37" r="4.5" class="fill"/></svg></th><td role="cell">Blocks of 256 threads share 16×16 tiles in fast on-chip memory</td><td role="cell" class="plain">A team brings a box back to their desk once, then reuses it 16 times.</td><td role="cell" class="time"><b>0.34 s</b>about 7× faster</td></tr>
+    <tr role="row"><th scope="row" role="rowheader"><span>3. TensorCore</span><svg viewBox="5 0 176 60" role="img" aria-label="Two tiles go into dedicated matrix hardware and one result tile comes out"><rect x="6" y="7" width="9" height="9" class="hot"/><rect x="17" y="7" width="9" height="9" class="hot"/><rect x="6" y="18" width="9" height="9" class="hot"/><rect x="17" y="18" width="9" height="9" class="hot"/><rect x="6" y="33" width="9" height="9" class="hot"/><rect x="17" y="33" width="9" height="9" class="hot"/><rect x="6" y="44" width="9" height="9" class="hot"/><rect x="17" y="44" width="9" height="9" class="hot"/><path class="go" d="M30 17.5L58 26M30 43L58 34"/><rect x="64" y="12" width="36" height="36" class="fill"/><path class="pin" d="M70 12V7M70 48v5"/><path class="pin" d="M78 12V7M78 48v5"/><path class="pin" d="M86 12V7M86 48v5"/><path class="pin" d="M94 12V7M94 48v5"/><path class="go" d="M106 30h20M121 25l5 5-5 5"/><rect x="134" y="20" width="9" height="9" class="hot"/><rect x="145" y="20" width="9" height="9" class="hot"/><rect x="134" y="31" width="9" height="9" class="hot"/><rect x="145" y="31" width="9" height="9" class="hot"/></svg></th><td role="cell">WMMA instructions run the multiply on dedicated matrix hardware</td><td role="cell" class="plain">Hand the job to a machine built for exactly this task.</td><td role="cell" class="time"><b>0.05 s</b>about 6× faster again</td></tr>
+    <tr role="row"><th scope="row" role="rowheader"><span>4. Mixed precision</span><svg viewBox="5 0 176 60" role="img" aria-label="The same hardware, but the running totals are stored in wider numbers"><rect x="6" y="7" width="9" height="9" class="hot"/><rect x="17" y="7" width="9" height="9" class="hot"/><rect x="6" y="18" width="9" height="9" class="hot"/><rect x="17" y="18" width="9" height="9" class="hot"/><rect x="6" y="33" width="9" height="9" class="hot"/><rect x="17" y="33" width="9" height="9" class="hot"/><rect x="6" y="44" width="9" height="9" class="hot"/><rect x="17" y="44" width="9" height="9" class="hot"/><path class="go" d="M30 17.5L58 26M30 43L58 34"/><rect x="64" y="12" width="36" height="36" class="fill"/><path class="pin" d="M70 12V7M70 48v5"/><path class="pin" d="M78 12V7M78 48v5"/><path class="pin" d="M86 12V7M86 48v5"/><path class="pin" d="M94 12V7M94 48v5"/><path class="go" d="M106 30h20M121 25l5 5-5 5"/><rect x="134" y="20" width="38" height="9" class="hot"/><rect x="134" y="31" width="38" height="9" class="hot"/></svg></th><td role="cell">Half-precision inputs, full-precision running sums</td><td role="cell" class="plain">About the same speed, but keep the running total exact so rounding errors don't pile up.</td><td role="cell" class="time"><b>0.06 s</b>error 1 in 70K → 1 in 15B</td></tr>
   </tbody>
 </table>
-</div>
+<p class="small muted">Squares are numbers in memory, dots are threads, and the black chip is the TensorCore hardware. Times are for one 4096 × 4096 multiply in half precision, read from the chart above.</p>
 
 <details>
   <summary>Technical notes: accuracy checks and what I'd do next</summary>
@@ -353,25 +351,19 @@ LORA = """
 </table>
 <p>Perplexity measures how surprised a model is by new text. An add-on 843 times smaller than the model beat retraining all of it, so each new task is cheaper to train and store. My DoRA extension did slightly better still, reaching 25.22 at r=8.</p>
 
-<figure>
-  <img src="../assets/lora-perplexity.png" alt="Bar chart of validation perplexity, lower is better. Frozen GPT-2 36.08, full fine-tune 32.13, LoRA r=4 25.65, LoRA r=8 25.26, DoRA r=4 25.50, DoRA r=8 25.22.">
-  <figcaption>Validation perplexity on WikiText-2 for all six configurations.</figcaption>
-</figure>
-
-<div class="table-wrap">
-<table>
-  <caption>Results</caption>
-  <thead><tr><th>Configuration</th><th>Trainable parameters</th><th>Perplexity</th><th>Peak GPU memory</th></tr></thead>
+<table class="strip">
+  <caption>Perplexity for all six setups on WikiText-2 (lower is better)</caption>
+  <thead><tr><th>Setup</th><th class="axis"><span class="sr">Perplexity</span><i style="left:0.0%" aria-hidden="true">24</i><i style="left:28.6%" aria-hidden="true">28</i><i style="left:57.1%" aria-hidden="true">32</i><i style="left:85.7%" aria-hidden="true">36</i></th><th>Settings trained</th><th>Peak memory, MB</th></tr></thead>
   <tbody>
-    <tr><td>Frozen GPT-2</td><td>0</td><td>36.08</td><td>N/A</td></tr>
-    <tr><td>Full fine-tune</td><td>124,440K</td><td>32.13</td><td>5,753 MB</td></tr>
-    <tr class="hl"><td>LoRA r=4</td><td>147K</td><td>25.65</td><td>4,118 MB</td></tr>
-    <tr><td>LoRA r=8</td><td>295K</td><td>25.26</td><td>4,120 MB</td></tr>
-    <tr><td>DoRA r=4</td><td>166K</td><td>25.50</td><td>4,227 MB</td></tr>
-    <tr class="hl"><td>DoRA r=8</td><td>313K</td><td>25.22</td><td>4,228 MB</td></tr>
+    <tr><td>Frozen GPT&#8209;2<small>no training</small></td><td class="plot"><b style="left:86.3%">36.08</b></td><td>0</td><td>–</td></tr>
+    <tr><td>Full fine&#8209;tune<small>retrain everything</small></td><td class="plot"><b style="left:58.1%">32.13</b></td><td>124,440K</td><td>5,753</td></tr>
+    <tr class="w"><td>LoRA r=4<small>smallest add-on</small></td><td class="plot"><b style="left:11.8%">25.65</b></td><td>147K</td><td>4,118</td></tr>
+    <tr class="w"><td>LoRA r=8</td><td class="plot"><b style="left:9.0%">25.26</b></td><td>295K</td><td>4,120</td></tr>
+    <tr class="w"><td>DoRA r=4</td><td class="plot"><b style="left:10.7%">25.50</b></td><td>166K</td><td>4,227</td></tr>
+    <tr class="w"><td>DoRA r=8<small>best score</small></td><td class="plot"><b style="left:8.7%">25.22</b></td><td>313K</td><td>4,228</td></tr>
   </tbody>
 </table>
-</div>
+<p class="small muted">The dashed line marks full fine-tuning. Every add-on lands well to the left of it, while training under 0.3% as many settings.</p>
 
 <h2>The surprise</h2>
 <p>I expected LoRA to match full fine-tuning, not beat it. The curves show why: full fine-tuning starts memorizing the small training set after one epoch, while the small add-on can't, so it generalizes better.</p>
