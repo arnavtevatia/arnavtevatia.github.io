@@ -65,14 +65,13 @@ def page(path, title, active, body, desc):
 HOME = """
 <section class="hero">
   <div>
-    <p class="hello"><img src="assets/arnav-headshot.webp" width="400" height="400" alt="Arnav Tevatia smiling, with string lights in the background"> Hi, I'm Arnav.</p>
     <h1>I make models run fast and work on real machines.</h1>
     <p class="lede">I'm a Cornell CS senior focused on machine learning systems. I write GPU code, train models efficiently, and have built teleoperation software for real robots. I'm looking for a full-time role on a small robotics team.</p>
     <p class="lede">Squash and engineering run on the same loop: try, measure, adjust. <a href="about.html">See how</a>.</p>
     <a class="btn" href="projects/index.html">See my projects</a>
     <a class="btn ghost" href="about.html">How I work</a>
   </div>
-  <aside class="hero-card" aria-label="Quick facts">
+  <div class="hero-side"><img class="me" src="assets/arnav-centered.webp" width="400" height="400" alt="Arnav Tevatia smiling, with string lights in the background"><aside class="hero-card" aria-label="Quick facts">
     <h2>At a glance</h2>
     <ul>
       <li>B.S. Computer Science, Cornell 2027</li>
@@ -82,7 +81,7 @@ HOME = """
       <li>Team USA gold medalist, 2022 Pan American Junior Games</li>
     </ul>
     <a class="hero-link" href="experience.html">Full experience</a>
-  </aside>
+  </aside></div>
 </section>
 
 <h2>Featured work</h2>
