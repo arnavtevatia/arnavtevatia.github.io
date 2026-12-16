@@ -86,12 +86,13 @@ HOME = """
 
 <h2>Featured work</h2>
 <div class="grid">
-  <a class="card" href="projects/teleoperation.html">
-    <img class="thumb" src="assets/thumb-teleop.png" alt="">
-    <span><span class="tag">Real robots</span><span class="tag">Frontier Machines</span></span>
-    <h3>Force feedback for robot teleoperation</h3>
-    <p class="muted">Letting a human operator feel what a robot touches, without adding a force sensor.</p>
-    <span class="more">Read the project</span>
+  <a class="card" href="projects/force-estimation.html">
+    <img class="thumb" src="assets/thumb-insertion.jpg" alt="">
+    <span><span class="tag">Robotics</span><span class="tag">Simulation</span></span>
+    <div class="stat">67% → 96%</div>
+    <h3>Inserting a pin by feel, with no force sensor</h3>
+    <p class="muted">Pins a simulated robot arm seats safely once it can feel force. That matches a perfect sensor.</p>
+    <span class="more">Watch it work</span>
   </a>
   <a class="card" href="projects/cuda-kernels.html">
     <img class="thumb" src="assets/thumb-cuda.png" alt="">
@@ -110,7 +111,7 @@ HOME = """
     <span class="more">See the results</span>
   </a>
 </div>
-<p><a class="btn ghost" href="projects/index.html">See all 5 projects</a></p>
+<p><a class="btn ghost" href="projects/index.html">See all 6 projects</a></p>
 """
 
 # ---------------- Projects index ----------------
@@ -118,6 +119,13 @@ PROJECTS = """
 <h1>Work you can check</h1>
 <p class="lede">Each page shows the problem, what I built, the measured result and the code.</p>
 <div class="grid">
+  <a class="card" href="force-estimation.html">
+    <img class="thumb" src="../assets/thumb-insertion.jpg" alt="">
+    <span><span class="tag">Simulation</span><span class="tag">Python, MuJoCo</span></span>
+    <h3>Inserting a pin by feel, with no force sensor</h3>
+    <p class="muted">Estimating contact force from a robot arm's own motors, then using it to seat pins in a socket.</p>
+    <span class="more">Open</span>
+  </a>
   <a class="card" href="teleoperation.html">
     <img class="thumb" src="../assets/thumb-teleop.png" alt="">
     <span><span class="tag">Frontier Machines</span><span class="tag">Summer 2026</span></span>
@@ -147,6 +155,72 @@ PROJECTS = """
     <span class="more">Open</span>
   </a>
 {CS3420_PROJ_CARD}</div>
+"""
+
+# ---------------- Force estimation ----------------
+FORCE = """
+<p class="crumb"><a href="index.html">All projects</a></p>
+<h1>Inserting a pin by feel, with no force sensor</h1>
+<p class="meta">Solo project, in simulation · Fall 2026 · Python, MuJoCo, scikit-learn, PyTorch</p>
+<p class="lede">With no camera, a robot arm has to feel its way into a socket. Force sensors are the usual answer, but they cost money and break. I tested whether a simulated arm could do it using only its own motor torques and joint positions.</p>
+
+<figure>
+  <video id="insertion" class="clip" controls autoplay muted loop playsinline preload="metadata" poster="../assets/insertion-poster.jpg" aria-label="Simulated robot arm pushing a blue pin into a see-through socket, beside a live chart of the true force and the sensorless estimate. The pin jams three times. Each time the arm backs off and shifts sideways. On the fourth push the pin seats. The estimate follows the true force closely while the pin is being pushed.">
+    <source media="(max-width: 600px)" src="../assets/insertion-tall.mp4" type="video/mp4">
+    <source src="../assets/insertion.mp4" type="video/mp4">
+    <a href="../assets/insertion.mp4">Watch the insertion video</a>
+  </video>
+  <script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){var v=document.getElementById("insertion");v.autoplay=false;v.pause();}</script>
+  <figcaption>One test trial in real time. The pin jams three times (yellow), and the fourth push seats it. The red line is the only force reading the robot gets.</figcaption>
+</figure>
+
+<table class="readout">
+  <caption>100 simulated insertions the robot had never seen</caption>
+  <thead><tr><th>What the robot feels with</th><th>Seated safely</th><th>Pushed too hard</th><th class="scale">Comparison</th></tr></thead>
+  <tbody>
+    <tr><td>Nothing (fixed push depth)</td><td>67%</td><td>33%</td><td class="scale" aria-hidden="true"><i style="width:67%"></i></td></tr>
+    <tr><td>A perfect force sensor</td><td>96%</td><td>0%</td><td class="scale" aria-hidden="true"><i style="width:96%"></i></td></tr>
+    <tr><td><b>My sensorless estimate</b></td><td class="win">96%</td><td class="win">0%</td><td class="scale" aria-hidden="true"><i class="w" style="width:96%"></i></td></tr>
+  </tbody>
+</table>
+<p>The last two rows use the same depth check and retries, described below, so only the force signal differs. The sensorless robot succeeded and failed on exactly the same trials as the one with a perfect sensor. The four pins it couldn't seat, it reported as not seated.</p>
+
+<h2>How it works</h2>
+<ul>
+  <li><b>Estimate the force.</b> A physics model predicts the torque each joint should need. Whatever is left over is read as contact.</li>
+  <li><b>Check the depth.</b> A jammed pin pushes back as hard as a seated one, so the robot also checks how deep the pin is.</li>
+  <li><b>Recover.</b> If the pin is stuck, the sideways force shows which way the hole is. The robot backs off 4 mm, shifts 2 mm that way and tries again, up to six times.</li>
+</ul>
+
+<h2>The surprise</h2>
+<p>I expected the most accurate estimator to be the best one for the job. Adding a small neural network to the physics model cut the estimation error by 59%, and then it failed every insertion.</p>
+<table class="readout">
+  <caption>Better estimate, worse robot</caption>
+  <thead><tr><th>Estimator</th><th>Error (N·m)</th><th>Seated safely</th><th class="scale">Comparison</th></tr></thead>
+  <tbody>
+    <tr><td>Physics model alone</td><td>1.52</td><td class="win">96%</td><td class="scale" aria-hidden="true"><i class="w" style="width:96%"></i></td></tr>
+    <tr><td>Physics model + neural network</td><td>0.63</td><td>0%</td><td class="scale" aria-hidden="true"><i style="width:0"></i></td></tr>
+  </tbody>
+</table>
+<p>The network had learned from an arm pressing on a table. On the pin it read about 7 N too low, so the robot pushed too hard every time. A low error on one task said nothing about the next one.</p>
+
+<h2>What I got wrong first</h2>
+<ul>
+  <li><b>A result that was too good.</b> An early version beat the physics model by about 20 times. Almost all of that gap came from mistakes in my setup, such as one joint hitting its mechanical stop, which the network had simply memorized. I fixed the measurements and gave every simulated arm its own friction, mass and sensor errors. The honest gap is about 2.4 times.</li>
+  <li><b>A spoiled test set.</b> I redesigned the recovery step after looking at failures in my test trials, so those trials could no longer test it. I threw out the numbers and ran new ones.</li>
+</ul>
+
+<h2>What this doesn't show yet</h2>
+<p>Everything here is simulated, with one pin shape and a force limit I chose myself. The next step is a real arm, with a load cell under the socket to check the estimate.</p>
+
+<details>
+  <summary>Technical notes: learned corrections and unfamiliar arms</summary>
+  <p>"Seated safely" means within 1 mm of the bottom, latch engaged, and never above 40 N averaged over 100 ms. The 95% interval on 96 of 100 is 90–98%. The error column is joint contact-torque RMSE on a separate table-contact task.</p>
+  <p>The plain estimate isn't perfect. In 200 trials on arms outside its tested range, it had 4 failures that a perfect sensor avoided, and one of those was a pin reported as seated when it wasn't.</p>
+  <p>I tried two corrections that might transfer. Retraining the network on insertions reached 98% on familiar arms, which is within noise of 96%, but on arms unlike its training data it caused 10 overloads in 200 trials that a perfect sensor avoided. Calibrating each arm from 4 seconds of free motion needs no contact labels, because the true contact force there is zero. It removed 30–60% of the model error, and on those unfamiliar arms it had 2–3 failures that the perfect sensor didn't.</p>
+</details>
+
+<p class="small muted">Code, data and full results: <a href="https://github.com/arnavtevatia/sensorless-force-estimation">github.com/arnavtevatia/sensorless-force-estimation</a>. This is separate from my <a href="teleoperation.html">force feedback work at Frontier Machines</a>: it uses only public tools and simulated data, with no company code.</p>
 """
 
 # ---------------- Teleoperation ----------------
@@ -183,7 +257,7 @@ TELEOP = """
 <h2>Why it matters to me</h2>
 <p>It was the first time my code ran on a physical machine, where a bug shows up as a robot doing the wrong thing.</p>
 
-<p class="small muted">The rest of what I did that summer is on my <a href="../experience.html">experience page</a>.</p>
+<p class="small muted">The rest of what I did that summer is on my <a href="../experience.html">experience page</a>. For a project on the same idea with public code, see <a href="force-estimation.html">inserting a pin by feel</a>.</p>
 """
 
 # ---------------- CUDA ----------------
@@ -588,6 +662,7 @@ page("projects/cs3420.html", "Reflex Duel", "projects", CS3420, CS3420_ONE_LINE)
 
 page("index.html", "Home", "home", HOME, "Arnav Tevatia, Cornell CS senior building ML systems for robotics and physical AI.")
 page("projects/index.html", "Projects", "projects", PROJECTS, "Engineering projects by Arnav Tevatia.")
+page("projects/force-estimation.html", "Sensorless force estimation", "projects", FORCE, "A simulated robot arm that inserts a pin with no force sensor, by Arnav Tevatia.")
 page("projects/teleoperation.html", "Teleoperation force feedback", "projects", TELEOP, "Force feedback for robot teleoperation, ML systems internship at Frontier Machines.")
 page("projects/cuda-kernels.html", "GPU kernels", "projects", CUDA, "CUDA matrix multiply kernels for transformer inference.")
 page("projects/lora-dora.html", "LoRA and DoRA", "projects", LORA, "LoRA and DoRA fine-tuning on GPT-2 from scratch.")

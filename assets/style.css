@@ -163,6 +163,7 @@ footer.site a{color:#eceae4}
 
 /* thumbnails, diagrams, video */
 .card .thumb{width:calc(100% + 2.5rem);max-width:none;margin:-1.2rem -1.25rem .45rem;aspect-ratio:16/9;object-fit:cover;border-bottom:1.5px solid var(--ink);background:#fff}
+video.clip{display:block;width:100%;height:auto}
 figure.diagram{padding:1rem}
 figure.diagram img{width:100%}
 .loop-svg{background:transparent;border:0;padding:0}
