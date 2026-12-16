@@ -178,6 +178,16 @@ FORCE = """
 </table>
 <p>The last two rows use the same depth check and retries, described below, so only the force signal differs. The sensorless robot succeeded and failed on exactly the same trials as the one with a perfect sensor. The four pins it couldn't seat, it reported as not seated.</p>
 
+<figure>
+  <video id="compare" class="clip" controls autoplay muted loop playsinline preload="metadata" poster="../assets/insertion-compare-poster.jpg" aria-label="Two simulated runs of the same trial, side by side, above or beside a chart of the true force on the pin. Without force feedback, the pin jams at the entry, the force climbs to more than twice the 40 newton limit, and the robot still reports the pin as seated. With the sensorless estimate, the robot backs off three times, stays under the limit and seats the pin on the fourth push.">
+    <source media="(max-width: 600px)" src="../assets/insertion-compare-tall.mp4" type="video/mp4">
+    <source src="../assets/insertion-compare.mp4" type="video/mp4">
+    <a href="../assets/insertion-compare.mp4">Watch the comparison video</a>
+  </video>
+  <script>(function(){var v=document.getElementById("compare");if(matchMedia("(max-width: 600px)").matches)v.poster="../assets/insertion-compare-poster-tall.jpg";if(matchMedia("(prefers-reduced-motion: reduce)").matches){v.autoplay=false;v.pause();}})();</script>
+  <figcaption>The same trial with and without force feedback. Without it, the robot pushes a jammed pin to more than twice the force limit, then reports it as seated.</figcaption>
+</figure>
+
 <h2>How it works</h2>
 <ul>
   <li><b>Estimate the force.</b> A physics model predicts the torque each joint should need. Whatever is left over is read as contact.</li>
