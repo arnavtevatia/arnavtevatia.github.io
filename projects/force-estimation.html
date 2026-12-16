@@ -52,7 +52,7 @@
     <tr><td><b>My sensorless estimate</b></td><td class="win">96%</td><td class="win">0%</td><td class="scale" aria-hidden="true"><i class="w" style="width:96%"></i></td></tr>
   </tbody>
 </table>
-<p>The last two rows use the same depth check and retries, described below, so only the force signal differs. The sensorless robot succeeded and failed on exactly the same trials as the one with a perfect sensor. The four pins it couldn't seat, it reported as not seated.</p>
+<p>The last two rows use the same depth check and retries, described below, so only the force signal differs. The sensorless robot succeeded and failed on exactly the same trials as the one with a perfect sensor. The four pins it couldn't seat, it reported as not seated. The retries matter too: without them, both force-sensing versions seated 82.</p>
 
 <figure>
   <video id="compare" class="clip" controls autoplay muted loop playsinline preload="metadata" poster="../assets/insertion-compare-poster.jpg" aria-label="Two simulated runs of the same trial, side by side, above or beside a chart of the true force on the pin. Without force feedback, the pin jams at the entry, the force climbs to more than twice the 40 newton limit, and the robot still reports the pin as seated. With the sensorless estimate, the robot backs off three times, stays under the limit and seats the pin on the fourth push.">
@@ -72,16 +72,18 @@
 </ul>
 
 <h2>The surprise</h2>
-<p>I expected the most accurate estimator to be the best one for the job. Adding a small neural network to the physics model cut the estimation error by 59%, and then it failed every insertion.</p>
+<p>I expected the most accurate estimator to be the best one for the job. I added a small neural network to the physics model and trained it on an arm pressing a table, where it cut the error by 59%. Then I used it to insert pins, and it pushed past the force limit every time.</p>
 <table class="readout">
-  <caption>Better estimate, worse robot</caption>
-  <thead><tr><th>Estimator</th><th>Error (N·m)</th><th>Seated safely</th><th class="scale">Comparison</th></tr></thead>
+  <caption>Same network, different training</caption>
+  <thead><tr><th>Estimator</th><th>Error, pressing a table</th><th>Error, inserting a pin</th><th>Seated safely</th></tr></thead>
   <tbody>
-    <tr><td>Physics model alone</td><td>1.52</td><td class="win">96%</td><td class="scale" aria-hidden="true"><i class="w" style="width:96%"></i></td></tr>
-    <tr><td>Physics model + neural network</td><td>0.63</td><td>0%</td><td class="scale" aria-hidden="true"><i style="width:0"></i></td></tr>
+    <tr><td>Physics model alone</td><td>1.52</td><td>1.09</td><td class="num">96%</td></tr>
+    <tr><td>+ network trained on the table</td><td>0.63</td><td>1.21</td><td class="num">0%</td></tr>
+    <tr><td>+ network trained on insertions</td><td>–</td><td>0.49</td><td class="num win">98%</td></tr>
   </tbody>
 </table>
-<p>The network had learned from an arm pressing on a table. On the pin it read about 7 N too low, so the robot pushed too hard every time. A low error on one task said nothing about the next one.</p>
+<p>The table-trained network had never seen an insertion. On the pins it was less accurate than the physics model alone and read about 7 N too low, so the robot stopped pushing too late. I retrained the same network on insertions, and it seated 98 of 100. The difference was what I had trained it on.</p>
+<p>The physics model alone is still the version in my main result. On 100 trials, 98 and 96 are too close to call, and on arms unlike its training data the retrained network pushed too hard more often than any other version I tested there.</p>
 
 <h2>What I got wrong first</h2>
 <ul>
@@ -94,9 +96,9 @@
 
 <details>
   <summary>Technical notes: learned corrections and unfamiliar arms</summary>
-  <p>"Seated safely" means within 1 mm of the bottom, latch engaged, and never above 40 N averaged over 100 ms. The 95% interval on 96 of 100 is 90–98%. The error column is joint contact-torque RMSE on a separate table-contact task.</p>
+  <p>"Seated safely" means within 1 mm of the bottom, latch engaged, and never above 40 N averaged over 100 ms. The 95% interval on 96 of 100 is 90–98%. Both error columns are joint contact-torque RMSE in N·m: the first over whole table-pressing runs, the second over the moments of contact in 40 insertions held out from training.</p>
   <p>The plain estimate isn't perfect. In 200 trials on arms outside its tested range, it had 4 failures that a perfect sensor avoided, and one of those was a pin reported as seated when it wasn't.</p>
-  <p>I tried two corrections that might transfer. Retraining the network on insertions reached 98% on familiar arms, which is within noise of 96%, but on arms unlike its training data it caused 10 overloads in 200 trials that a perfect sensor avoided. Calibrating each arm from 4 seconds of free motion needs no contact labels, because the true contact force there is zero. It removed 30–60% of the model error, and on those unfamiliar arms it had 2–3 failures that the perfect sensor didn't.</p>
+  <p>On those same 200 trials, the network retrained on insertions caused 10 overloads that a perfect sensor avoided. I also tried a correction that needs no contact data. Calibrating each arm from 4 seconds of free motion needs no contact labels, because the true contact force there is zero. It removed 30–60% of the model error, and on the unfamiliar arms it had 2–3 failures that the perfect sensor didn't.</p>
 </details>
 
 <p class="small muted">Code, data and full results: <a href="https://github.com/arnavtevatia/sensorless-force-estimation">github.com/arnavtevatia/sensorless-force-estimation</a>. I built it separately from my internship, using only public tools and simulated data.</p>
