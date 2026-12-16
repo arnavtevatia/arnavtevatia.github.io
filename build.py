@@ -65,6 +65,7 @@ def page(path, title, active, body, desc):
 HOME = """
 <section class="hero">
   <div>
+    <p class="hello"><img src="assets/arnav.webp" width="480" height="480" alt="Arnav Tevatia smiling, with string lights in the background"> Hi, I'm Arnav.</p>
     <h1>I make models run fast and work on real machines.</h1>
     <p class="lede">I'm a Cornell CS senior focused on machine learning systems. I write GPU code, train models efficiently, and have built teleoperation software for real robots. I'm looking for a full-time role on a small robotics team.</p>
     <p class="lede">Squash and engineering run on the same loop: try, measure, adjust. <a href="about.html">See how</a>.</p>
@@ -434,6 +435,11 @@ d.addEventListener("pointerenter",done,{once:true});d.addEventListener("touchsta
 ABOUT = """
 <h1>Same loop, two settings</h1>
 <p class="lede">I've captained Cornell's Division I men's squash team since my junior year. Squash and robotics reward the same habit: try something, look honestly at what happened, adjust, and repeat quickly.</p>
+
+<div class="photos">
+  <img src="assets/squash-portrait.jpg" width="800" height="1000" alt="Arnav in a grey Cornell Squash polo, arms crossed, holding a racquet against a red backdrop">
+  <img src="assets/squash-court.jpg" width="1416" height="797" alt="Arnav on a squash court in a dark Cornell shirt and protective eyewear, racquet in hand, looking up between shots">
+</div>
 
 <div class="two">
   <div>
