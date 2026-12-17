@@ -6,8 +6,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 TABS = [
     ("Home", "index.html", "home"),
     ("Projects", "projects/index.html", "projects"),
-    ("Experience", "experience.html", "experience"),
     ("About", "about.html", "about"),
+    ("Experience", "experience.html", "experience"),
     ("Contact", "contact.html", "contact"),
 ]
 
@@ -67,21 +67,16 @@ HOME = """
   <div>
     <h1>I make models run fast and work on real machines.</h1>
     <p class="lede">I'm a Cornell CS senior focused on machine learning systems. I write GPU code, train models efficiently, and have built teleoperation software for real robots. I'm looking for a full-time role on a small robotics team.</p>
-    <p class="lede">Squash and engineering run on the same loop: try, measure, adjust. <a href="about.html">See how</a>.</p>
+    <p class="lede">I run squash and engineering on the same loop: try, measure, adjust. <a href="about.html#loop">See how</a>.</p>
     <a class="btn" href="projects/index.html">See my projects</a>
-    <a class="btn ghost" href="about.html">How I work</a>
   </div>
-  <div class="hero-side"><img class="me" src="assets/arnav-centered.webp" width="400" height="400" alt="Arnav Tevatia smiling, with string lights in the background"><aside class="hero-card" aria-label="Quick facts">
-    <h2>At a glance</h2>
+  <aside class="hero-card" aria-label="About me">
+    <img class="me" src="assets/arnav-card.webp" width="480" height="480" alt="Arnav Tevatia, with string lights in the background">
     <ul>
-      <li>B.S. Computer Science, Cornell 2027</li>
-      <li>ML systems intern at Frontier Machines: real-time robot control and teleoperation (summer 2026)</li>
-      <li>Undergraduate researcher, Bindel group: parallel optimization in Rust</li>
+      <li>ML systems intern, Frontier Machines</li>
       <li>Captain, Cornell Division I Men's Squash</li>
-      <li>Team USA gold medalist, 2022 Pan American Junior Games</li>
     </ul>
-    <a class="hero-link" href="experience.html">Full experience</a>
-  </aside></div>
+  </aside>
 </section>
 
 <h2>Featured work</h2>
@@ -426,8 +421,8 @@ d.addEventListener("pointerenter",done,{once:true});d.addEventListener("touchsta
 
 # ---------------- About ----------------
 ABOUT = """
-<h1>Same loop, two settings</h1>
-<p class="lede">I've captained Cornell's Division I men's squash team since my junior year. Squash and robotics reward the same habit: try something, look honestly at what happened, adjust, and repeat quickly.</p>
+<h1>The team I'm looking for</h1>
+<p class="lede">I work best with clear standards, direct feedback and short loops between trying something and seeing whether it worked. That's what a good squash team runs on, and it's what I want in an engineering team: small enough that everyone owns something real, and close enough to hardware that problems show up fast.</p>
 
 <div class="two settings">
   <div>
@@ -447,23 +442,16 @@ ABOUT = """
   </div>
 </div>
 
-<h2>The loop</h2>
+<section id="loop" class="loop">
+<h2>How I work</h2>
+<p>I run squash and robotics on the same habit: try something, look honestly at what happened, adjust, and repeat quickly.</p>
 <figure class="diagram loop-svg">
   <picture>
     <source media="(max-width: 760px)" srcset="assets/squash-loop-tall.svg">
     <img src="assets/squash-loop.svg" alt="A circular four-step loop. 1, Try: in squash, run a drill with one intention; in robotics, run an experiment with one question. 2, Observe: watch where the ball lands and review the match; read the results and failure logs. 3, Adjust: change one thing, like serving a high lob; change one variable, like how hard the gripper closes. 4, Repeat: go again next practice with what you learned; run the next version and measure. Then back to Try.">
   </picture>
 </figure>
-
-<h2>The team I'm looking for</h2>
-<p>I work best with clear standards, direct feedback and short loops between trying something and seeing whether it worked. That's what a good squash team runs on, and it's what I want in an engineering team: small enough that everyone owns something real, and close enough to hardware that problems show up fast.</p>
-
-<h2>Outside of engineering</h2>
-<ul>
-  <li>Founding member and e-board (Community Outreach Chair), Men of Color in Athletics (MOCA)</li>
-  <li>Member, Student-Athlete Advisory Committee (SAAC)</li>
-  <li>Member, Sigma Pi</li>
-</ul>
+</section>
 """
 
 # ---------------- Contact ----------------
