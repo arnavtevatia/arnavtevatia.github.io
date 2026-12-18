@@ -68,7 +68,6 @@ HOME = """
     <h1>I make models run fast and work on real machines.</h1>
     <p class="lede">I'm a Cornell CS senior focused on machine learning systems. I write GPU code, train models efficiently, and have built teleoperation software for real robots. I'm looking for a full-time role on a small robotics team.</p>
     <p class="lede">I run squash and engineering on the same loop: try, measure, adjust. <a href="about.html#loop">See how</a>.</p>
-    <a class="btn" href="projects/index.html">See my projects</a>
   </div>
   <aside class="hero-card" aria-label="About me">
     <img class="me" src="assets/arnav-card.webp" width="480" height="480" alt="Arnav Tevatia, with string lights in the background">
