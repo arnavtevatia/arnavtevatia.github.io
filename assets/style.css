@@ -243,16 +243,18 @@ figure.diagram img{width:100%}
 .flow svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
 .flow svg.tall{display:none;max-width:380px}
 @media (max-width:600px){.flow svg.wide{display:none}.flow svg.tall{display:block}}
-.flow rect{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.flow rect{stroke-width:1.5}
 .flow text{text-anchor:middle;font-family:var(--sans)}
-.flow .t{font-size:15px;font-weight:600;fill:var(--ink)}
-.flow .s{font-size:12.5px;fill:var(--muted)}
-.flow .core rect{fill:var(--ink)}
-.flow .core .t,.flow .core .s{fill:#fff}
-.flow .hot rect{stroke:var(--accent);stroke-width:2.5}
-.flow .hot .t{fill:var(--accent)}
-.flow .e{fill:none;stroke:var(--muted);stroke-width:1.4;marker-end:url(#rd-a)}
-.flow marker path{fill:var(--muted)}
+.flow .t{font-size:15px;font-weight:600}
+.flow .s{font-size:12.5px}
+/* colors kept from the original course diagram */
+.flow .io rect{fill:#bdd7ee;stroke:#2e75b6}.flow .io text{fill:#1f4e79}
+.flow .core rect{fill:#2e75b6;stroke:#1f4e79;stroke-width:2}.flow .core .t{fill:#fff}.flow .core .s{fill:#ddeeff}
+.flow .task rect{fill:#e2efda;stroke:#70ad47}.flow .task text{fill:#375623}
+.flow .score rect{fill:#fce4d6;stroke:#ed7d31}.flow .score text{fill:#833c00}
+.flow .out rect{fill:#ededed;stroke:#767676}.flow .out text{fill:#3a3a3a}
+.flow .e{fill:none;stroke:#444;stroke-width:1.4;marker-end:url(#rd-a)}
+.flow marker path{fill:#444}
 ol.round{padding-left:1.4rem}
 ol.round li{margin:.45rem 0;padding-left:.3rem}
 ol.round li::marker{font-family:var(--mono);font-weight:600;color:var(--accent)}

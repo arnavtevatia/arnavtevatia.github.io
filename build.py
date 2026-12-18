@@ -630,24 +630,24 @@ CS3420 = f"""
   <title id="rd-t">System diagram. The PIT timer and the player buttons feed the EDF scheduler. The scheduler runs stimulus generation, which lights the red or green LED, and input polling, which reads SW1 and SW3. Both feed scoring, which gives +1 for the right button inside the window and −1 for a wrong or early press. Scoring updates the 4-digit LCD.</title>
   <defs><marker id="rd-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9Z"/></marker></defs>
   <path class="e" d="M160 48H182"/><path class="e" d="M360 48H338"/><path class="e" d="M85 76V187"/><path class="e" d="M435 76V187"/><path class="e" d="M225 76V132H85V187"/><path class="e" d="M295 76V132H435V187"/><path class="e" d="M260 76V357"/><path class="e" d="M85 246V388H182"/><path class="e" d="M435 246V388H338"/><path class="e" d="M260 416V497"/>
-  <g class=""><rect x="10" y="20" width="150" height="56" rx="3"/><text x="85" y="44" class="t">PIT timer</text><text x="85" y="63" class="s">Hardware clock</text></g>
+  <g class="io"><rect x="10" y="20" width="150" height="56" rx="3"/><text x="85" y="44" class="t">PIT timer</text><text x="85" y="63" class="s">Hardware clock</text></g>
   <g class="core"><rect x="185" y="20" width="150" height="56" rx="3"/><text x="260" y="44" class="t">EDF scheduler</text><text x="260" y="63" class="s">Runs the 3 tasks</text></g>
-  <g class=""><rect x="360" y="20" width="150" height="56" rx="3"/><text x="435" y="44" class="t">SW1 / SW3</text><text x="435" y="63" class="s">Player buttons</text></g>
-  <g class=""><rect x="10" y="190" width="150" height="56" rx="3"/><text x="85" y="214" class="t">Stimulus</text><text x="85" y="233" class="s">Red or green LED</text></g>
-  <g class=""><rect x="360" y="190" width="150" height="56" rx="3"/><text x="435" y="214" class="t">Input polling</text><text x="435" y="233" class="s">SW1 / SW3 press</text></g>
-  <g class="hot"><rect x="185" y="360" width="150" height="56" rx="3"/><text x="260" y="384" class="t">Scoring</text><text x="260" y="403" class="s">+1 right, −1 wrong</text></g>
-  <g class=""><rect x="185" y="500" width="150" height="56" rx="3"/><text x="260" y="524" class="t">Score + LCD</text><text x="260" y="543" class="s">4-digit display</text></g>
+  <g class="io"><rect x="360" y="20" width="150" height="56" rx="3"/><text x="435" y="44" class="t">SW1 / SW3</text><text x="435" y="63" class="s">Player buttons</text></g>
+  <g class="task"><rect x="10" y="190" width="150" height="56" rx="3"/><text x="85" y="214" class="t">Stimulus</text><text x="85" y="233" class="s">Red or green LED</text></g>
+  <g class="task"><rect x="360" y="190" width="150" height="56" rx="3"/><text x="435" y="214" class="t">Input polling</text><text x="435" y="233" class="s">SW1 / SW3 press</text></g>
+  <g class="score"><rect x="185" y="360" width="150" height="56" rx="3"/><text x="260" y="384" class="t">Scoring</text><text x="260" y="403" class="s">+1 right, −1 wrong</text></g>
+  <g class="out"><rect x="185" y="500" width="150" height="56" rx="3"/><text x="260" y="524" class="t">Score + LCD</text><text x="260" y="543" class="s">4-digit display</text></g>
 </svg>
   <svg class="tall" viewBox="0 0 320 456" aria-hidden="true">
   <defs><marker id="rd-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9Z"/></marker></defs>
   <path class="e" style="marker-end:url(#rd-b)" d="M120 66V103"/><path class="e" style="marker-end:url(#rd-b)" d="M200 66V103"/><path class="e" style="marker-end:url(#rd-b)" d="M40 66V199"/><path class="e" style="marker-end:url(#rd-b)" d="M280 66V199"/><path class="e" style="marker-end:url(#rd-b)" d="M110 162V199"/><path class="e" style="marker-end:url(#rd-b)" d="M210 162V199"/><path class="e" style="marker-end:url(#rd-b)" d="M160 162V295"/><path class="e" style="marker-end:url(#rd-b)" d="M120 258V295"/><path class="e" style="marker-end:url(#rd-b)" d="M200 258V295"/><path class="e" style="marker-end:url(#rd-b)" d="M160 354V391"/>
-  <g class=""><rect x="5" y="10" width="150" height="56" rx="3"/><text x="80" y="34" class="t">PIT timer</text><text x="80" y="53" class="s">Hardware clock</text></g>
-  <g class=""><rect x="165" y="10" width="150" height="56" rx="3"/><text x="240" y="34" class="t">SW1 / SW3</text><text x="240" y="53" class="s">Player buttons</text></g>
+  <g class="io"><rect x="5" y="10" width="150" height="56" rx="3"/><text x="80" y="34" class="t">PIT timer</text><text x="80" y="53" class="s">Hardware clock</text></g>
+  <g class="io"><rect x="165" y="10" width="150" height="56" rx="3"/><text x="240" y="34" class="t">SW1 / SW3</text><text x="240" y="53" class="s">Player buttons</text></g>
   <g class="core"><rect x="85" y="106" width="150" height="56" rx="3"/><text x="160" y="130" class="t">EDF scheduler</text><text x="160" y="149" class="s">Runs the 3 tasks</text></g>
-  <g class=""><rect x="5" y="202" width="150" height="56" rx="3"/><text x="80" y="226" class="t">Stimulus</text><text x="80" y="245" class="s">Red or green LED</text></g>
-  <g class=""><rect x="165" y="202" width="150" height="56" rx="3"/><text x="240" y="226" class="t">Input polling</text><text x="240" y="245" class="s">SW1 / SW3 press</text></g>
-  <g class="hot"><rect x="85" y="298" width="150" height="56" rx="3"/><text x="160" y="322" class="t">Scoring</text><text x="160" y="341" class="s">+1 right, −1 wrong</text></g>
-  <g class=""><rect x="85" y="394" width="150" height="56" rx="3"/><text x="160" y="418" class="t">Score + LCD</text><text x="160" y="437" class="s">4-digit display</text></g>
+  <g class="task"><rect x="5" y="202" width="150" height="56" rx="3"/><text x="80" y="226" class="t">Stimulus</text><text x="80" y="245" class="s">Red or green LED</text></g>
+  <g class="task"><rect x="165" y="202" width="150" height="56" rx="3"/><text x="240" y="226" class="t">Input polling</text><text x="240" y="245" class="s">SW1 / SW3 press</text></g>
+  <g class="score"><rect x="85" y="298" width="150" height="56" rx="3"/><text x="160" y="322" class="t">Scoring</text><text x="160" y="341" class="s">+1 right, −1 wrong</text></g>
+  <g class="out"><rect x="85" y="394" width="150" height="56" rx="3"/><text x="160" y="418" class="t">Score + LCD</text><text x="160" y="437" class="s">4-digit display</text></g>
 </svg>
   <figcaption>Redrawn from our course project page. One processor runs all three tasks, and the scheduler always runs the one with the nearest deadline first.</figcaption>
 </figure>
