@@ -654,9 +654,9 @@ CS3420 = f"""
 
 <h2>My part</h2>
 <ul>
-  <li>Integrated the EDF real-time scheduler, adapted from a course lab, that runs the game's three tasks.</li>
-  <li>Set up the hardware timer, the light stimulus, the button inputs and the difficulty levels.</li>
-  <li>Handled system debugging. Parsa built the display, score tracking and button polling, and we integrated and tested together.</li>
+  <li>Wrote the EDF real-time scheduler that runs the game's three tasks, including the ARM assembly that switches between them. I first built it for a course lab, then extended it for the game.</li>
+  <li>Wrote most of the game itself: the hardware timer, the light stimulus, the button inputs and the difficulty levels.</li>
+  <li>Led system debugging. Parsa built the LCD display and score tracking, and we integrated and tested together.</li>
 </ul>
 
 <h2>What was hard</h2>
@@ -672,7 +672,7 @@ CS3420 = f"""
     <li>RNG bits shifted after the fixed seed kept choosing green.</li>
     <li>The SDK's slcd.c example left out of the build, since its own main() broke linking.</li>
   </ul>
-  <p>Hardware: FRDM-KL46Z board (ARM Cortex-M0+), onboard LEDs, SW1 and SW3, segment LCD. Scheduling is EDF, adapted from a course lab. Switching between tasks happens in ARM assembly: on each timer interrupt, the handler saves the running task's registers and loads the next one's.</p>
+  <p>Hardware: FRDM-KL46Z board (ARM Cortex-M0+), onboard LEDs, SW1 and SW3, segment LCD. Scheduling is EDF, built from my course lab version. Switching between tasks happens in ARM assembly: on each timer interrupt, the handler saves the running task's registers and loads the next one's.</p>
 </details>
 
 <details>
