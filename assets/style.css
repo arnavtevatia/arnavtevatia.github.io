@@ -239,3 +239,20 @@ figure.diagram img{width:100%}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
+/* Reflex Duel: system diagram drawn inline so it uses the site's fonts */
+.flow svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+.flow svg.tall{display:none;max-width:380px}
+@media (max-width:600px){.flow svg.wide{display:none}.flow svg.tall{display:block}}
+.flow rect{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.flow text{text-anchor:middle;font-family:var(--sans)}
+.flow .t{font-size:15px;font-weight:600;fill:var(--ink)}
+.flow .s{font-size:12.5px;fill:var(--muted)}
+.flow .core rect{fill:var(--ink)}
+.flow .core .t,.flow .core .s{fill:#fff}
+.flow .hot rect{stroke:var(--accent);stroke-width:2.5}
+.flow .hot .t{fill:var(--accent)}
+.flow .e{fill:none;stroke:var(--muted);stroke-width:1.4;marker-end:url(#rd-a)}
+.flow marker path{fill:var(--muted)}
+ol.round{padding-left:1.4rem}
+ol.round li{margin:.45rem 0;padding-left:.3rem}
+ol.round li::marker{font-family:var(--mono);font-weight:600;color:var(--accent)}

@@ -616,6 +616,42 @@ CS3420 = f"""
 
 <p>The board has to catch every press on time while it also runs the lights and the display. A robot controller has the same problem.</p>
 
+<h2>How a round works</h2>
+<ol class="round">
+  <li>After a random delay, the red or green light turns on for a short window.</li>
+  <li>The player presses SW1 for red or SW3 for green. A correct press inside the window scores +1. A wrong button or an early press scores −1, so mashing doesn't pay.</li>
+  <li>After 10 rounds the other player takes the same 10. Then the window shrinks for the next level: easy, medium, hard.</li>
+  <li>After all three levels the display shows the winner: 1111 for player 1, 2222 for player 2, or 0000 for a tie.</li>
+</ol>
+
+<h2>How the board runs it</h2>
+<figure class="flow">
+  <svg class="wide" viewBox="0 0 520 570" role="img" aria-labelledby="rd-t">
+  <title id="rd-t">System diagram. The PIT timer and the player buttons feed the EDF scheduler. The scheduler runs stimulus generation, which lights the red or green LED, and input polling, which reads SW1 and SW3. Both feed scoring, which gives +1 for the right button inside the window and −1 for a wrong or early press. Scoring updates the 4-digit LCD.</title>
+  <defs><marker id="rd-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9Z"/></marker></defs>
+  <path class="e" d="M160 48H182"/><path class="e" d="M360 48H338"/><path class="e" d="M85 76V187"/><path class="e" d="M435 76V187"/><path class="e" d="M225 76V132H85V187"/><path class="e" d="M295 76V132H435V187"/><path class="e" d="M260 76V357"/><path class="e" d="M85 246V388H182"/><path class="e" d="M435 246V388H338"/><path class="e" d="M260 416V497"/>
+  <g class=""><rect x="10" y="20" width="150" height="56" rx="3"/><text x="85" y="44" class="t">PIT timer</text><text x="85" y="63" class="s">Hardware clock</text></g>
+  <g class="core"><rect x="185" y="20" width="150" height="56" rx="3"/><text x="260" y="44" class="t">EDF scheduler</text><text x="260" y="63" class="s">Runs the 3 tasks</text></g>
+  <g class=""><rect x="360" y="20" width="150" height="56" rx="3"/><text x="435" y="44" class="t">SW1 / SW3</text><text x="435" y="63" class="s">Player buttons</text></g>
+  <g class=""><rect x="10" y="190" width="150" height="56" rx="3"/><text x="85" y="214" class="t">Stimulus</text><text x="85" y="233" class="s">Red or green LED</text></g>
+  <g class=""><rect x="360" y="190" width="150" height="56" rx="3"/><text x="435" y="214" class="t">Input polling</text><text x="435" y="233" class="s">SW1 / SW3 press</text></g>
+  <g class="hot"><rect x="185" y="360" width="150" height="56" rx="3"/><text x="260" y="384" class="t">Scoring</text><text x="260" y="403" class="s">+1 right, −1 wrong</text></g>
+  <g class=""><rect x="185" y="500" width="150" height="56" rx="3"/><text x="260" y="524" class="t">Score + LCD</text><text x="260" y="543" class="s">4-digit display</text></g>
+</svg>
+  <svg class="tall" viewBox="0 0 320 456" aria-hidden="true">
+  <defs><marker id="rd-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9Z"/></marker></defs>
+  <path class="e" style="marker-end:url(#rd-b)" d="M120 66V103"/><path class="e" style="marker-end:url(#rd-b)" d="M200 66V103"/><path class="e" style="marker-end:url(#rd-b)" d="M40 66V199"/><path class="e" style="marker-end:url(#rd-b)" d="M280 66V199"/><path class="e" style="marker-end:url(#rd-b)" d="M110 162V199"/><path class="e" style="marker-end:url(#rd-b)" d="M210 162V199"/><path class="e" style="marker-end:url(#rd-b)" d="M160 162V295"/><path class="e" style="marker-end:url(#rd-b)" d="M120 258V295"/><path class="e" style="marker-end:url(#rd-b)" d="M200 258V295"/><path class="e" style="marker-end:url(#rd-b)" d="M160 354V391"/>
+  <g class=""><rect x="5" y="10" width="150" height="56" rx="3"/><text x="80" y="34" class="t">PIT timer</text><text x="80" y="53" class="s">Hardware clock</text></g>
+  <g class=""><rect x="165" y="10" width="150" height="56" rx="3"/><text x="240" y="34" class="t">SW1 / SW3</text><text x="240" y="53" class="s">Player buttons</text></g>
+  <g class="core"><rect x="85" y="106" width="150" height="56" rx="3"/><text x="160" y="130" class="t">EDF scheduler</text><text x="160" y="149" class="s">Runs the 3 tasks</text></g>
+  <g class=""><rect x="5" y="202" width="150" height="56" rx="3"/><text x="80" y="226" class="t">Stimulus</text><text x="80" y="245" class="s">Red or green LED</text></g>
+  <g class=""><rect x="165" y="202" width="150" height="56" rx="3"/><text x="240" y="226" class="t">Input polling</text><text x="240" y="245" class="s">SW1 / SW3 press</text></g>
+  <g class="hot"><rect x="85" y="298" width="150" height="56" rx="3"/><text x="160" y="322" class="t">Scoring</text><text x="160" y="341" class="s">+1 right, −1 wrong</text></g>
+  <g class=""><rect x="85" y="394" width="150" height="56" rx="3"/><text x="160" y="418" class="t">Score + LCD</text><text x="160" y="437" class="s">4-digit display</text></g>
+</svg>
+  <figcaption>Redrawn from our course project page. One processor runs all three tasks, and the scheduler always runs the one with the nearest deadline first.</figcaption>
+</figure>
+
 <h2>My part</h2>
 <ul>
   <li>Integrated the EDF real-time scheduler, adapted from a course lab, that runs the game's three tasks.</li>
@@ -624,7 +660,7 @@ CS3420 = f"""
 </ul>
 
 <h2>What was hard</h2>
-<p>The board crashed on startup. We traced it to a timer set for the wrong clock speed, too little memory, and a display task that never gave the processor back.</p>
+<p>The board crashed on startup. We traced it to a timer set for the wrong clock speed, too little memory, and a display task that never gave the processor back. Once it ran, scores came out garbled when two tasks wrote to the display at the same time, so we gave the display a single writer.</p>
 
 <details>
   <summary>Technical notes: the startup crash fixes</summary>
@@ -634,11 +670,13 @@ CS3420 = f"""
     <li>Real-time stack raised from 20 to 100.</li>
     <li>task_display changed to run once and return, since its loop starved task_input.</li>
     <li>RNG bits shifted after the fixed seed kept choosing green.</li>
+    <li>The SDK's slcd.c example left out of the build, since its own main() broke linking.</li>
+    <li>All display writes moved into task_stimulus, since calling displayDigit from several tasks corrupted the LCD.</li>
   </ul>
   <p>Hardware: FRDM-KL46Z, onboard LEDs, SW1 and SW3, segment LCD. Scheduling is EDF, adapted from a course lab.</p>
 </details>
 
-<p class="small muted">Full write-up: <a href="https://pages.github.coecis.cornell.edu/ece3140-spr2026/at846-pt427/">course project page</a> (Cornell login may be required).</p>
+<p class="small muted">Full write-up: <a href="https://pages.github.coecis.cornell.edu/ece3140-spr2026/at846-pt427/">course project page</a>, with testing notes for each part of the game.</p>
 """
 CS3420_CARD = '''  <a class="card" href="{pre}cs3420.html">
     <img class="thumb" src="{a}assets/thumb-reflex.svg" alt="">
