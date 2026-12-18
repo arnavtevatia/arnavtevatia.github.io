@@ -83,7 +83,7 @@ HOME = """
   <a class="card" href="projects/force-estimation.html">
     <img class="thumb" src="assets/thumb-insertion.jpg" alt="">
     <span><span class="tag">Robotics</span><span class="tag">Simulation</span></span>
-    <div class="stat">67% → 96%</div>
+    <div class="mini"><span class="cap">Pins seated safely</span><span class="k">Fixed depth</span><i style="width:67%" aria-hidden="true"></i><span class="v">67%</span><span class="k">Sensorless</span><i class="w" style="width:96%" aria-hidden="true"></i><span class="v">96%</span></div>
     <h3>Force sensing without a force sensor</h3>
     <p class="muted">Pins a simulated robot arm seats safely once it can feel force and retry. That matches a perfect sensor.</p>
     <span class="more">See the simulation</span>
@@ -91,7 +91,7 @@ HOME = """
   <a class="card" href="projects/cuda-kernels.html">
     <img class="thumb" src="assets/thumb-cuda.png" alt="">
     <span><span class="tag">Speed</span><span class="tag">GPU code</span></span>
-    <div class="stat">2.5 s → 0.06 s</div>
+    <div class="mini"><span class="cap">One 4096 × 4096 multiply</span><span class="k">First</span><i style="width:100%" aria-hidden="true"></i><span class="v">2.5 s</span><span class="k">Final</span><i class="w" style="width:2.4%" aria-hidden="true"></i><span class="v">0.06 s</span></div>
     <h3>GPU kernels for transformer inference</h3>
     <p class="muted">The same math, rewritten four times until it ran 40 to 130 times faster.</p>
     <span class="more">See the speedup</span>
@@ -99,7 +99,7 @@ HOME = """
   <a class="card" href="projects/lora-dora.html">
     <img class="thumb" src="assets/thumb-lora.png" alt="">
     <span><span class="tag">AI training</span><span class="tag">Efficiency</span></span>
-    <div class="stat">843× fewer</div>
+    <div class="mini"><span class="cap">Settings trained</span><span class="k">Retrain all</span><i style="width:100%" aria-hidden="true"></i><span class="v">124M</span><span class="k">LoRA</span><i class="w" style="width:0.12%" aria-hidden="true"></i><span class="v">147K</span></div>
     <h3>Fine-tuning GPT-2 with LoRA and DoRA</h3>
     <p class="muted">Training an add-on 843 times smaller than the model, and getting a better result.</p>
     <span class="more">Compare the setups</span>

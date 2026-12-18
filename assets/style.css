@@ -74,7 +74,14 @@ a.card:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
 a.card:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .grid a.card:has(.thumb)::before{content:counter(card,decimal-leading-zero);position:absolute;top:.6rem;left:.6rem;z-index:1;font-family:var(--mono);font-size:.72rem;font-weight:600;background:var(--ink);color:#fff;padding:.12rem .4rem;letter-spacing:.05em}
 .card h3{margin:.15rem 0}
-.card .stat{font-family:var(--mono);font-size:1.4rem;font-weight:600;color:var(--accent);line-height:1.15;letter-spacing:-.02em}
+/* featured cards: a two-bar before/after readout instead of a headline number */
+.mini{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:.6rem;row-gap:.3rem;margin:.15rem 0 .1rem;font-family:var(--mono);font-size:.74rem}
+.mini .cap{grid-column:1/-1;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:.66rem;margin-bottom:.1rem}
+.mini .k{color:var(--muted)}
+.mini i{display:block;height:9px;min-width:2px;background:var(--ink);justify-self:start}
+.mini i.w{background:var(--accent)}
+.mini .v{text-align:right;font-weight:600}
+.mini i.w+.v{color:var(--accent)}
 .card .more{margin-top:auto;padding-top:.5rem;font-family:var(--mono);font-weight:600;color:var(--accent);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;gap:.5rem}
 .card .more::after{content:"→";transition:transform .15s ease}
 a.card:hover .more::after{transform:translateX(5px)}
