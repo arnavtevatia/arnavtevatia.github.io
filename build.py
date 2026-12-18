@@ -600,7 +600,7 @@ CS3420_ONE_LINE = "A two-player reaction game on a microcontroller: hit the matc
 CS3420 = f"""
 <p class="crumb"><a href="index.html">All projects</a></p>
 <h1>Reflex Duel: a two-player reaction game</h1>
-<p class="meta">CS 3420 / ECE 3140 Embedded Systems, Cornell · with Parsa Tehranipoor · C</p>
+<p class="meta">CS 3420 / ECE 3140 Embedded Systems, Cornell · with Parsa Tehranipoor · C, ARM assembly</p>
 <p class="lede">A red or green light flashes after a random delay, and you have to hit the matching button before it goes out. Two players get the same conditions, and the higher score wins.</p>
 
 <div class="video-wrap">
@@ -649,7 +649,7 @@ CS3420 = f"""
   <g class="score"><rect x="85" y="298" width="150" height="56" rx="3"/><text x="160" y="322" class="t">Scoring</text><text x="160" y="341" class="s">+1 right, −1 wrong</text></g>
   <g class="out"><rect x="85" y="394" width="150" height="56" rx="3"/><text x="160" y="418" class="t">Score + LCD</text><text x="160" y="437" class="s">4-digit display</text></g>
 </svg>
-  <figcaption>Redrawn from our course project page. One processor runs all three tasks, and the scheduler always runs the one with the nearest deadline first.</figcaption>
+  <figcaption>Redrawn from our course project page. One ARM Cortex-M0+ processor runs all three tasks, and the scheduler always runs the one with the nearest deadline first.</figcaption>
 </figure>
 
 <h2>My part</h2>
@@ -660,7 +660,7 @@ CS3420 = f"""
 </ul>
 
 <h2>What was hard</h2>
-<p>The board crashed on startup. We traced it to a timer set for the wrong clock speed, too little memory, and a display task that never gave the processor back. Once it ran, scores came out garbled when two tasks wrote to the display at the same time, so we gave the display a single writer.</p>
+<p>The board crashed on startup. We traced it to a timer set for the wrong clock speed, too little memory, and a display task that never gave the processor back.</p>
 
 <details>
   <summary>Technical notes: the startup crash fixes</summary>
@@ -671,16 +671,58 @@ CS3420 = f"""
     <li>task_display changed to run once and return, since its loop starved task_input.</li>
     <li>RNG bits shifted after the fixed seed kept choosing green.</li>
     <li>The SDK's slcd.c example left out of the build, since its own main() broke linking.</li>
-    <li>All display writes moved into task_stimulus, since calling displayDigit from several tasks corrupted the LCD.</li>
   </ul>
-  <p>Hardware: FRDM-KL46Z, onboard LEDs, SW1 and SW3, segment LCD. Scheduling is EDF, adapted from a course lab.</p>
+  <p>Hardware: FRDM-KL46Z board (ARM Cortex-M0+), onboard LEDs, SW1 and SW3, segment LCD. Scheduling is EDF, adapted from a course lab. Switching between tasks happens in ARM assembly: on each timer interrupt, the handler saves the running task's registers and loads the next one's.</p>
+</details>
+
+<details>
+  <summary>See the difficulty progression (C)</summary>
+<pre><code>// Each level shortens how long the light stays on
+static unsigned int get_window(void) {{
+    if (difficulty == EASY)   return WINDOW_EASY;
+    if (difficulty == MEDIUM) return WINDOW_MEDIUM;
+    return WINDOW_HARD;
+}}
+
+// In task_stimulus, after every round
+if (current_player-&gt;rounds_completed &gt;= NUM_ROUNDS) {{
+    if (state == PLAYER1_TURN) {{
+        // ... show both scores, pause
+        current_player = &amp;player2;
+        player2.rounds_completed = 0;
+        state = PLAYER2_TURN;
+    }} else if (state == PLAYER2_TURN) {{
+        if (difficulty == HARD) {{
+            // All three difficulty rounds done
+            state = GAME_OVER;
+            // ... show final scores, pause
+            if (player1.score &gt; player2.score) {{
+                display_winner(1);
+            }} else if (player2.score &gt; player1.score) {{
+                display_winner(2);
+            }} else {{
+                display_winner(0);
+            }}
+        }} else {{
+            // Advance difficulty, P1 goes again
+            if (difficulty == EASY) difficulty = MEDIUM;
+            else difficulty = HARD;
+            current_player = &amp;player1;
+            player1.rounds_completed = 0;
+            player2.rounds_completed = 0;
+            state = PLAYER1_TURN;
+            // ... pause before the next level
+        }}
+    }}
+}}</code></pre>
+  <p class="small muted">Excerpt from game.c. Lines marked "..." only update the display or pause.</p>
 </details>
 
 <p class="small muted">Full write-up: <a href="https://pages.github.coecis.cornell.edu/ece3140-spr2026/at846-pt427/">course project page</a>, with testing notes for each part of the game.</p>
 """
 CS3420_CARD = '''  <a class="card" href="{pre}cs3420.html">
     <img class="thumb" src="{a}assets/thumb-reflex.svg" alt="">
-    <span><span class="tag">Embedded</span><span class="tag">Video</span></span>
+    <span><span class="tag">ECE 3140</span><span class="tag">C, ARM assembly</span></span>
     <h3>{t}</h3>
     <p class="muted">{d}</p>
     <span class="more">Watch the demo</span>
